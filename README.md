@@ -14,7 +14,6 @@ A modern, responsive portfolio website built with React, Vite, and Tailwind CSS.
     - React 18
     - TypeScript
     - Tailwind CSS
-    - Framer Motion
     - HTML5 Canvas
 
 ## 🛠️ Installation

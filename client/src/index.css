@@ -61,6 +61,22 @@
   }
 }
 
+/* Custom Circular Pill Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 13, 13, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(135, 201, 193, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(135, 201, 193, 0.7);
+}
+
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
     display: none;
