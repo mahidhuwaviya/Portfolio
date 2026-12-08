@@ -1,6 +1,10 @@
 import { useEffect, useState, useRef } from 'react';
 
-export default function PeekingCat() {
+interface PeekingCatProps {
+  speechBubblePosition?: "top" | "right" | "bottom";
+}
+
+export default function PeekingCat({ speechBubblePosition = "top" }: PeekingCatProps) {
     const [offsetY, setOffsetY] = useState(100);
     const [timeoutId, setTimeoutId] = useState<NodeJS.Timeout | null>(null);
     const [glowIntensity, setGlowIntensity] = useState(5);
@@ -83,14 +87,24 @@ export default function PeekingCat() {
     return (
         <div ref={containerRef} className="w-full h-full relative flex items-end justify-center bg-transparent group">
 
-            {/* Speech Bubble - Floats outside to the right */}
-            <div
-                className={`absolute -top-12 -right-32 bg-black/60 backdrop-blur-md border border-[#87C9C1] text-[#87C9C1] px-3 py-2 rounded-xl text-xs font-mono whitespace-nowrap transition-all duration-500 transform ${offsetY === 0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-                style={{ boxShadow: '0 0 15px rgba(135, 201, 193, 0.2)' }}
-            >
-                {bubbleText}
-                <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-black/60 border-l border-b border-[#87C9C1] transform rotate-45" />
-            </div>
+            {/* Speech Bubble - Floats dynamically based on speechBubblePosition */}
+            {speechBubblePosition === "right" ? (
+                <div
+                    className={`absolute left-full ml-2 top-1/2 -translate-y-1/2 bg-black/90 backdrop-blur-md border border-[#87C9C1] text-[#87C9C1] px-2.5 py-1 rounded-xl text-[11px] font-mono whitespace-nowrap transition-all duration-500 pointer-events-none z-50 transform ${offsetY === 0 ? 'opacity-100 translate-x-0 scale-100' : 'opacity-0 -translate-x-2 scale-95'}`}
+                    style={{ boxShadow: '0 0 15px rgba(135, 201, 193, 0.25)' }}
+                >
+                    {bubbleText}
+                    <div className="absolute top-1/2 -left-1 -translate-y-1/2 w-2 h-2 bg-black/90 border-l border-b border-[#87C9C1] transform rotate-45" />
+                </div>
+            ) : (
+                <div
+                    className={`absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-black/80 backdrop-blur-md border border-[#87C9C1] text-[#87C9C1] px-3 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap transition-all duration-500 pointer-events-none z-50 transform ${offsetY === 0 ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-2 scale-95'}`}
+                    style={{ boxShadow: '0 0 15px rgba(135, 201, 193, 0.25)' }}
+                >
+                    {bubbleText}
+                    <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-black/80 border-r border-b border-[#87C9C1] transform rotate-45" />
+                </div>
+            )}
 
             {/* Cat Container with Overflow Hidden for sliding */}
             <div className="w-full h-full overflow-hidden flex items-end justify-center">
