@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Mail, Github, Linkedin, Menu, X, FileText, Phone, MapPin, Award } from "lucide-react";
+import { Mail, Github, Linkedin, Menu, X, FileText, MapPin, Award } from "lucide-react";
 import { cn } from "@/lib/utils";
 import PeekingCat from "@/components/ui/PeekingCat";
 import CursorTrail from "@/components/ui/CursorTrail";
@@ -286,7 +286,6 @@ export default function Home() {
 
           <div className="flex flex-wrap gap-4 text-xs font-mono text-[#87C9C1]/70 mb-8">
             <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-[#87C9C1]" /> Indore, India</span>
-            <span className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-[#87C9C1]" /> +91 9165312530</span>
             <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-[#87C9C1]" /> mahi.dhuwaviya.04@gmail.com</span>
           </div>
 

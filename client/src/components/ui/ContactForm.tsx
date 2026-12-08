@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Send, CheckCircle, Mail, User, MessageSquare, Phone, MapPin } from "lucide-react";
+import { Send, CheckCircle, Mail, User, MessageSquare, MapPin } from "lucide-react";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -34,9 +34,6 @@ export default function ContactForm() {
         <div className="flex flex-wrap gap-4 text-xs font-mono text-[#87C9C1]/80">
           <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
             <Mail className="w-3.5 h-3.5 text-[#87C9C1]" /> mahi.dhuwaviya.04@gmail.com
-          </span>
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
-            <Phone className="w-3.5 h-3.5 text-[#87C9C1]" /> +91 9165312530
           </span>
           <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
             <MapPin className="w-3.5 h-3.5 text-[#87C9C1]" /> Indore, India
