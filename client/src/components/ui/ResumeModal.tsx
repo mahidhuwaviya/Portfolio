@@ -1,4 +1,4 @@
-import { X, Download, Mail, Phone, MapPin, Linkedin, Github, Briefcase, GraduationCap, Award, Code, CheckCircle } from "lucide-react";
+import { X, ExternalLink, Mail, Phone, MapPin, Linkedin, Github, Briefcase, GraduationCap, Award, Code, CheckCircle } from "lucide-react";
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -7,11 +7,6 @@ interface ResumeModalProps {
 
 export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   if (!isOpen) return null;
-
-  const handleDownload = () => {
-    // Printable / printable window or direct resume link
-    window.print();
-  };
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
@@ -27,11 +22,12 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           </div>
           <div className="flex items-center gap-3">
             <a
-              href="assets/Mahi_Dhuwaviya_Resume.pdf"
-              download="Mahi_Dhuwaviya_Resume.pdf"
+              href="https://drive.google.com/file/d/1Z8LaTiu84tQ1Zc--9AywuBDE3fbdt7ms/view"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-4 py-2 rounded-xl bg-[#87C9C1] text-[#0F0D0D] font-bold text-xs flex items-center gap-2 shadow-[0_0_15px_rgba(135,201,193,0.3)] hover:scale-105 transition-all font-mono"
             >
-              <Download className="w-4 h-4" /> Download PDF
+              <ExternalLink className="w-4 h-4" /> View on Drive
             </a>
             <button
               onClick={onClose}

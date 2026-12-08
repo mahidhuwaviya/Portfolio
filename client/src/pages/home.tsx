@@ -304,7 +304,7 @@ export default function Home() {
               onClick={() => setIsResumeOpen(true)}
               className="w-full sm:w-auto min-h-[52px] px-8 py-4 border border-[#87C9C1]/40 text-[#87C9C1] font-bold rounded-xl hover:bg-[#87C9C1]/10 active:bg-[#87C9C1]/10 transition-all flex items-center justify-center gap-2 font-mono text-sm"
             >
-              <FileText className="w-4 h-4" /> View / Download CV
+              <FileText className="w-4 h-4" /> View CV
             </button>
 
             <button
@@ -575,7 +575,7 @@ export default function Home() {
             onClick={() => setIsResumeOpen(true)}
             className="w-full py-3 px-6 rounded-xl bg-[#87C9C1] text-[#0F0D0D] font-bold text-xs font-mono flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(135,201,193,0.3)] hover:scale-105 transition-all"
           >
-            <FileText className="w-4 h-4" /> View / Download CV
+            <FileText className="w-4 h-4" /> View CV
           </button>
         </div>
 

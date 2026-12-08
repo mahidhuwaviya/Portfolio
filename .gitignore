@@ -125,3 +125,6 @@ CHANGELOG.md
 
 # Agent Workflows
 .agent/
+
+# Résumé lives on Google Drive, never in the repo
+client/public/assets/*.pdf
