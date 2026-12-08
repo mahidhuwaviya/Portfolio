@@ -137,7 +137,7 @@ export default function CyberTerminal() {
             <p>📧 Email: <a href="mailto:mahi.dhuwaviya.04@gmail.com" className="text-white underline">mahi.dhuwaviya.04@gmail.com</a></p>
             <p>💼 LinkedIn: <a href="https://www.linkedin.com/in/mahi-jain-b372022a6/" target="_blank" rel="noreferrer" className="text-white underline">mahi-jain-b372022a6</a></p>
             <p>🐙 GitHub: <a href="https://github.com/mahidhuwaviya" target="_blank" rel="noreferrer" className="text-white underline">mahidhuwaviya</a></p>
-            <p>📱 Phone: +91 9165312530 | Indore, India</p>
+            <p>📍 Indore, India</p>
           </div>
         );
         break;
