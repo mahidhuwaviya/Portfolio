@@ -11,6 +11,12 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        // Site palette: the actual values are the --c-* variables at the top of client/src/index.css.
+        brand: "rgb(var(--c-brand) / <alpha-value>)",
+        page: "rgb(var(--c-page) / <alpha-value>)",
+        panel: "rgb(var(--c-panel) / <alpha-value>)",
+        chip: "rgb(var(--c-chip) / <alpha-value>)",
+        sun: "rgb(var(--c-sun) / <alpha-value>)",
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {

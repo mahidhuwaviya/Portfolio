@@ -1,0 +1,157 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Portfolio profile",
+  "description": "Everything the portfolio says about Mahi. Keep it true: only add what the résumé or the real code shows. No phone number.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "headline", "shortTitle", "availability", "about", "contact", "resumeUrl", "skillCategories", "skills", "experience", "projects", "education", "certifications"],
+  "definitions": {
+    "nonEmpty": { "type": "string", "minLength": 1 },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "handle"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://" },
+        "handle": { "$ref": "#/definitions/nonEmpty" }
+      }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "$ref": "#/definitions/nonEmpty" },
+    "headline": { "$ref": "#/definitions/nonEmpty" },
+    "shortTitle": { "$ref": "#/definitions/nonEmpty" },
+    "availability": { "$ref": "#/definitions/nonEmpty" },
+    "focus": { "type": "array", "items": { "$ref": "#/definitions/nonEmpty" }, "description": "Hero typing line: 'I build …'. Each item must match a real project." },
+    "about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hero", "objective", "short", "lookingFor"],
+      "properties": {
+        "hero": { "$ref": "#/definitions/nonEmpty", "description": "Home page intro paragraph" },
+        "objective": { "$ref": "#/definitions/nonEmpty", "description": "Résumé popup: Career Objective" },
+        "short": { "$ref": "#/definitions/nonEmpty", "description": "Terminal: whoami" },
+        "lookingFor": { "$ref": "#/definitions/nonEmpty" }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Public contact details. Deliberately has no phone field.",
+      "required": ["email", "location", "linkedin", "github"],
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "location": { "$ref": "#/definitions/nonEmpty" },
+        "linkedin": { "$ref": "#/definitions/link" },
+        "github": { "$ref": "#/definitions/link" }
+      }
+    },
+    "resumeUrl": { "type": "string", "pattern": "^https://drive\\.google\\.com/" },
+    "skillCategories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "$ref": "#/definitions/nonEmpty" },
+          "label": { "$ref": "#/definitions/nonEmpty" }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "category"],
+        "properties": {
+          "name": { "$ref": "#/definitions/nonEmpty" },
+          "category": { "$ref": "#/definitions/nonEmpty", "description": "Must match a skillCategories id" },
+          "usedIn": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "description": "Ids of projects that really use this skill" }
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "company", "companyShort", "period", "location", "bullets"],
+        "properties": {
+          "role": { "$ref": "#/definitions/nonEmpty" },
+          "company": { "$ref": "#/definitions/nonEmpty" },
+          "companyShort": { "$ref": "#/definitions/nonEmpty" },
+          "period": { "$ref": "#/definitions/nonEmpty" },
+          "location": { "$ref": "#/definitions/nonEmpty" },
+          "bullets": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/nonEmpty" } },
+          "summary": { "$ref": "#/definitions/nonEmpty" }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "order", "title", "subtitle", "period", "tags", "description", "highlights"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "order": { "type": "number" },
+          "featured": { "type": "boolean", "description": "Big card at the top of Projects; use on one project" },
+          "title": { "$ref": "#/definitions/nonEmpty" },
+          "subtitle": { "$ref": "#/definitions/nonEmpty" },
+          "period": { "$ref": "#/definitions/nonEmpty" },
+          "tags": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/nonEmpty" } },
+          "description": { "$ref": "#/definitions/nonEmpty" },
+          "summary": { "$ref": "#/definitions/nonEmpty" },
+          "highlights": { "type": "array", "items": { "$ref": "#/definitions/nonEmpty" } },
+          "architecture": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Optional. Only what the real code shows; leave out instead of guessing.",
+            "properties": {
+              "backend": { "$ref": "#/definitions/nonEmpty" },
+              "frontend": { "$ref": "#/definitions/nonEmpty" },
+              "database": { "$ref": "#/definitions/nonEmpty" },
+              "apiEndpoints": { "type": "array", "items": { "$ref": "#/definitions/nonEmpty" } }
+            }
+          },
+          "githubUrl": { "type": "string", "pattern": "^https://" },
+          "liveUrl": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["degree", "school", "period", "location"],
+        "properties": {
+          "degree": { "$ref": "#/definitions/nonEmpty" },
+          "school": { "$ref": "#/definitions/nonEmpty" },
+          "period": { "$ref": "#/definitions/nonEmpty" },
+          "location": { "$ref": "#/definitions/nonEmpty" },
+          "grade": { "$ref": "#/definitions/nonEmpty" }
+        }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "issuer", "date", "description"],
+        "properties": {
+          "title": { "$ref": "#/definitions/nonEmpty" },
+          "issuer": { "$ref": "#/definitions/nonEmpty" },
+          "date": { "$ref": "#/definitions/nonEmpty" },
+          "description": { "$ref": "#/definitions/nonEmpty" }
+        }
+      }
+    }
+  }
+}
