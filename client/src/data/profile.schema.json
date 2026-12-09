@@ -23,6 +23,7 @@
     "headline": { "$ref": "#/definitions/nonEmpty" },
     "shortTitle": { "$ref": "#/definitions/nonEmpty" },
     "availability": { "$ref": "#/definitions/nonEmpty" },
+    "focus": { "type": "array", "items": { "$ref": "#/definitions/nonEmpty" }, "description": "Hero typing line: 'I build …'. Each item must match a real project." },
     "about": {
       "type": "object",
       "additionalProperties": false,
@@ -68,7 +69,8 @@
         "required": ["name", "category"],
         "properties": {
           "name": { "$ref": "#/definitions/nonEmpty" },
-          "category": { "$ref": "#/definitions/nonEmpty", "description": "Must match a skillCategories id" }
+          "category": { "$ref": "#/definitions/nonEmpty", "description": "Must match a skillCategories id" },
+          "usedIn": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "description": "Ids of projects that really use this skill" }
         }
       }
     },
@@ -98,6 +100,7 @@
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "order": { "type": "number" },
+          "featured": { "type": "boolean", "description": "Big card at the top of Projects; use on one project" },
           "title": { "$ref": "#/definitions/nonEmpty" },
           "subtitle": { "$ref": "#/definitions/nonEmpty" },
           "period": { "$ref": "#/definitions/nonEmpty" },

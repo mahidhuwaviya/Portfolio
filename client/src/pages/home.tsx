@@ -2,33 +2,102 @@ import { useState, useEffect, useRef } from "react";
 import { Mail, Github, Linkedin, Menu, X, FileText, MapPin, Award } from "lucide-react";
 import { cn } from "@/lib/utils";
 import PeekingCat from "@/components/ui/PeekingCat";
-import CursorTrail from "@/components/ui/CursorTrail";
 import CyberBackground from "@/components/ui/CyberBackground";
 import ProjectModal from "@/components/ui/ProjectModal";
 import CyberTerminal from "@/components/ui/CyberTerminal";
 import ResumeModal from "@/components/ui/ResumeModal";
 import ContactForm from "@/components/ui/ContactForm";
 import ProjectGraphic from "@/components/ui/ProjectGraphic";
+import ThemePicker from "@/components/ui/ThemePicker";
+import TypingText from "@/components/ui/TypingText";
+import SkillsTerminal from "@/components/ui/SkillsTerminal";
 import { profile, type ProjectDetail } from "@/data/profile";
 
 const { contact } = profile;
 
 const sections = [
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "tech-stack", label: "Tech Stack" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
   { id: "certifications", label: "Certifications" },
+  { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ];
+
+// Featured project first. With an odd number of projects it spans the full width so the 2-column grid stays even.
+const featuredProject = profile.projects.find((p) => p.featured);
+const orderedProjects = featuredProject
+  ? [featuredProject, ...profile.projects.filter((p) => p !== featuredProject)]
+  : profile.projects;
+const featuredWide = Boolean(featuredProject) && profile.projects.length % 2 === 1;
+
+interface ProjectCardProps {
+  project: ProjectDetail;
+  featured: boolean;
+  wide: boolean;
+  onOpen: (p: ProjectDetail) => void;
+}
+
+// wide: spans both grid columns with the graphic beside the text. Otherwise: graphic on top.
+function ProjectCard({ project, featured, wide, onOpen }: ProjectCardProps) {
+  return (
+    <div
+      onClick={() => onOpen(project)}
+      className={cn(
+        "p-4 md:p-6 rounded-3xl border bg-page mobile-card-press hover:border-brand/40 hover:shadow-[0_0_35px_rgb(var(--c-brand)/0.15)] transition-all duration-500 cursor-pointer group flex flex-col gap-5 items-stretch",
+        featured ? "border-sun/30" : "border-panel",
+        wide && "xl:col-span-2 md:flex-row md:gap-6"
+      )}
+    >
+      <div className={cn("w-full h-44 min-h-[190px] shrink-0 relative", wide && "md:w-5/12 md:h-auto")}>
+        <ProjectGraphic project={project} />
+        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 flex items-center justify-center rounded-2xl">
+          <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-black/80 text-brand text-[11px] font-mono px-3 py-1.5 rounded-full border border-brand/40 backdrop-blur-md">
+            View Architecture ↗
+          </span>
+        </div>
+      </div>
+
+      <div className={cn("w-full flex flex-col justify-between space-y-3 py-1", wide && "md:w-7/12")}>
+        <div>
+          <div className="flex items-center justify-between mb-2 gap-2">
+            <p className="text-sun/70 text-xs nav-item uppercase tracking-widest">
+              {project.period}
+            </p>
+            <span className={cn(
+              "text-[10px] font-mono px-2.5 py-0.5 rounded-full border shrink-0",
+              featured ? "text-page bg-sun border-sun font-bold" : "text-brand bg-brand/10 border-brand/20"
+            )}>
+              {featured ? "★ Featured" : "Deep-Dive ↗"}
+            </span>
+          </div>
+
+          <h3 className="text-lg md:text-2xl font-bold mb-1.5 text-brand group-hover:text-white transition-colors">
+            {project.title}
+          </h3>
+          <p className="text-brand/70 text-xs md:text-sm line-clamp-3 leading-relaxed">
+            {project.description}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {project.tags.map((tag) => (
+            <span key={tag} className="px-2.5 py-1 bg-chip/20 text-sun rounded-full text-[11px] font-mono border border-brand/10">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("About");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectDetail | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const [techCategory, setTechCategory] = useState<string>("All");
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -75,18 +144,9 @@ export default function Home() {
     }
   };
 
-  const allSkills = profile.skills;
-
-  const filteredSkills = techCategory === "All" 
-    ? allSkills 
-    : allSkills.filter(s => s.category === techCategory);
-
   return (
     <div className="flex h-screen overflow-hidden bg-page relative font-sans">
       <CyberBackground />
-      <div className="fixed top-0 left-0 w-full md:w-[70%] h-full z-[100] pointer-events-none mix-blend-screen hidden md:block">
-        <CursorTrail />
-      </div>
 
       {/* Global Modals & Terminal */}
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
@@ -129,6 +189,7 @@ export default function Home() {
             >
               <FileText className="w-4 h-4" /> View Resume
             </button>
+            <ThemePicker className="mt-4" />
           </div>
 
           <div className="flex items-center gap-6 mt-8">
@@ -163,23 +224,28 @@ export default function Home() {
       >
         {/* ── ABOUT SECTION ───────────────────────────────────────────────── */}
         <section id="about" className="flex flex-col justify-center min-h-screen md:min-h-[60vh] relative z-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-brand w-fit mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-brand w-fit mb-6">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" /> {profile.availability}
           </div>
 
-          <h1 className="text-[2.2rem] md:text-[4rem] font-bold mb-3 md:mb-4 text-brand leading-tight">
+          <h1 className="text-[2.6rem] md:text-[4.5rem] font-bold mb-3 leading-[1.05] bg-gradient-to-r from-brand via-brand to-sun bg-clip-text text-transparent">
             {profile.name}
           </h1>
-          <h2 className="text-lg md:text-2xl text-brand font-medium mb-5 md:mb-6">
+          <h2 className="text-lg md:text-2xl text-brand/90 font-medium mb-3">
             {profile.headline}
           </h2>
-          <p className="text-base md:text-lg text-brand/80 leading-relaxed max-w-2xl mb-8">
+          {profile.focus && profile.focus.length > 0 && (
+            <p className="font-mono text-sm md:text-lg text-brand/80 mb-6 min-h-[1.75em]">
+              I build <TypingText phrases={profile.focus} className="text-sun" />
+            </p>
+          )}
+          <p className="text-base md:text-lg text-brand/75 leading-relaxed max-w-2xl mb-8 border-l-2 border-sun/40 pl-4">
             {profile.about.hero}
           </p>
 
-          <div className="flex flex-wrap gap-4 text-xs font-mono text-brand/70 mb-8">
-            <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-brand" /> {contact.location}</span>
-            <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-brand" /> {contact.email}</span>
+          <div className="flex flex-wrap gap-2 text-xs font-mono text-brand/70 mb-8">
+            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10"><MapPin className="w-3.5 h-3.5 text-brand" /> {contact.location}</span>
+            <a href={`mailto:${contact.email}`} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-brand/40 transition-colors"><Mail className="w-3.5 h-3.5 text-brand" /> {contact.email}</a>
           </div>
 
           {/* CTA Buttons */}
@@ -188,7 +254,6 @@ export default function Home() {
               onClick={() => scrollToSection('projects', 'Projects')}
               className="w-full sm:w-auto min-h-[52px] px-8 py-4 bg-brand text-page font-bold rounded-xl shadow-[0_0_20px_rgb(var(--c-brand)/0.4)] relative overflow-hidden group touch-manipulation active:scale-[0.97] transition-all font-mono text-sm"
             >
-              <span className="absolute inset-0 animate-shimmer-sweep bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <span className="relative z-10">View Projects</span>
             </button>
 
@@ -205,106 +270,6 @@ export default function Home() {
             >
               Get in Touch
             </button>
-          </div>
-        </section>
-
-        {/* ── PROJECTS SECTION ────────────────────────────────────────────── */}
-        <section id="projects" className="min-h-[80vh]">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h2 className="text-[2rem] md:text-[4rem] font-bold text-brand">Projects</h2>
-              <p className="text-xs md:text-sm font-mono text-brand/60">Tap a project card for its architecture and endpoints</p>
-            </div>
-          </div>
-
-          <div className="space-y-6 md:space-y-8">
-            {profile.projects.map((project) => (
-              <div 
-                key={project.id}
-                onClick={() => setSelectedProject(project)}
-                className="p-4 md:p-6 rounded-3xl border border-panel bg-page mobile-card-press hover:border-brand/40 hover:shadow-[0_0_35px_rgb(var(--c-brand)/0.15)] transition-all duration-500 cursor-pointer group flex flex-col md:flex-row gap-5 md:gap-6 items-stretch"
-              >
-                {/* Customized Project Graphic Left Side on Desktop */}
-                <div className="w-full md:w-5/12 h-44 md:h-auto min-h-[190px] shrink-0 relative">
-                  <ProjectGraphic project={project} />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 flex items-center justify-center rounded-2xl">
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-black/80 text-brand text-[11px] font-mono px-3 py-1.5 rounded-full border border-brand/40 backdrop-blur-md">
-                      View Architecture ↗
-                    </span>
-                  </div>
-                </div>
-
-                {/* Details Right Side on Desktop */}
-                <div className="w-full md:w-7/12 flex flex-col justify-between space-y-3 py-1">
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <p className="text-sun/70 text-xs nav-item uppercase tracking-widest">
-                        {project.period}
-                      </p>
-                      <span className="text-[10px] font-mono text-brand bg-brand/10 px-2.5 py-0.5 rounded-full border border-brand/20">
-                        Deep-Dive ↗
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg md:text-2xl font-bold mb-1.5 text-brand group-hover:text-white transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-brand/70 text-xs md:text-sm line-clamp-3 leading-relaxed">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="px-2.5 py-1 bg-chip/20 text-sun rounded-full text-[11px] font-mono border border-brand/10">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ── TECH STACK & CODE SHOWCASE SECTION ──────────────────────────── */}
-        <section id="tech-stack" className="min-h-[60vh] space-y-12">
-          <div>
-            <h2 className="text-[2rem] md:text-[4rem] font-bold mb-6 text-brand">Tech Stack</h2>
-            
-            {/* Category Filter Tabs */}
-            <div className="flex flex-wrap gap-2 mb-8">
-              {["All", ...profile.skillCategories.map((c) => c.id)].map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setTechCategory(cat)}
-                  className={`px-4 py-2 rounded-xl text-xs font-mono transition-all border ${
-                    techCategory === cat
-                      ? "bg-brand text-page font-bold border-brand"
-                      : "bg-black/40 text-brand/60 border-white/5 hover:text-brand"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            {/* Skills Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-              {filteredSkills.map((tech) => (
-                <div 
-                  key={tech.name} 
-                  className="p-4 rounded-2xl border border-white/5 bg-black/40 backdrop-blur-md flex flex-col items-center justify-center text-center hover:border-brand/40 transition-all group"
-                >
-                  <span className="font-bold text-brand/80 group-hover:text-brand text-xs md:text-sm font-mono">
-                    {tech.name}
-                  </span>
-                  <span className="text-[10px] text-brand/40 font-mono mt-1 uppercase tracking-wider">
-                    {tech.category}
-                  </span>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -336,7 +301,54 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ── PROJECTS SECTION ────────────────────────────────────────────── */}
+        <section id="projects" className="min-h-[80vh]">
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <h2 className="text-[2rem] md:text-[4rem] font-bold text-brand">Projects</h2>
+              <p className="text-xs md:text-sm font-mono text-brand/60">Tap a project card for its architecture and endpoints</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 md:gap-8">
+            {orderedProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                featured={project === featuredProject}
+                wide={project === featuredProject && featuredWide}
+                onOpen={setSelectedProject}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* ── TECH STACK & CODE SHOWCASE SECTION ──────────────────────────── */}
+        <section id="tech-stack" className="min-h-[50vh]">
+          <h2 className="text-[2rem] md:text-[4rem] font-bold mb-2 text-brand">Tech Stack</h2>
+          <p className="text-xs md:text-sm font-mono text-brand/60 mb-6">Hover or tap a skill to see which project used it</p>
+          <SkillsTerminal onOpenProject={setSelectedProject} />
+        </section>
+
         {/* ── EDUCATION SECTION ───────────────────────────────────────────── */}
+        {/* ── CERTIFICATIONS & HONORS ─────────────────────────────────────── */}
+        <section id="certifications" className="min-h-[40vh]">
+          <h2 className="text-[2rem] md:text-[4rem] font-bold mb-8 text-brand">Certifications & Honors</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {profile.certifications.map((cert) => (
+              <div key={cert.title} className="p-6 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md space-y-2 hover:border-brand/30 transition-all">
+                <Award className="w-8 h-8 text-brand" />
+                <h3 className="text-base font-bold text-white">{cert.title}</h3>
+                <p className="text-xs font-mono text-sun/70">{cert.issuer} • {cert.date}</p>
+                <p className="text-xs text-brand/80 leading-relaxed">
+                  {cert.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── EDUCATION ───────────────────────────────────────────────────── */}
         <section id="education" className="min-h-[40vh]">
           <h2 className="text-[2rem] md:text-[4rem] font-bold mb-8 text-brand">Education</h2>
           <div className="space-y-4">
@@ -352,23 +364,6 @@ export default function Home() {
                     Graduated with {edu.grade}
                   </div>
                 )}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ── CERTIFICATIONS & AWARDS SECTION ─────────────────────────────── */}
-        <section id="certifications" className="min-h-[40vh]">
-          <h2 className="text-[2rem] md:text-[4rem] font-bold mb-8 text-brand">Certifications & Honors</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {profile.certifications.map((cert) => (
-              <div key={cert.title} className="p-6 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md space-y-2 hover:border-brand/30 transition-all">
-                <Award className="w-8 h-8 text-brand" />
-                <h3 className="text-base font-bold text-white">{cert.title}</h3>
-                <p className="text-xs font-mono text-sun/70">{cert.issuer} • {cert.date}</p>
-                <p className="text-xs text-brand/80 leading-relaxed">
-                  {cert.description}
-                </p>
               </div>
             ))}
           </div>
@@ -444,6 +439,8 @@ export default function Home() {
           >
             <FileText className="w-4 h-4" /> View CV
           </button>
+
+          <ThemePicker className="pt-2" />
         </div>
 
         {/* Social Links */}

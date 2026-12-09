@@ -1,15 +1,9 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { applyStoredTheme } from "./components/ui/ThemePicker";
 import "./index.css";
 
-const root = createRoot(document.getElementById("root")!);
+// Apply the visitor's saved color theme before the first paint
+applyStoredTheme();
 
-if (import.meta.env.DEV) {
-  // Local-only palette picker; this branch is removed from production builds.
-  import("./components/ui/ThemePreview").then(({ default: ThemePreview, applyStoredTheme }) => {
-    applyStoredTheme();
-    root.render(<><App /><ThemePreview /></>);
-  });
-} else {
-  root.render(<App />);
-}
+createRoot(document.getElementById("root")!).render(<App />);

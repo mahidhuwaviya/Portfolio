@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { themeColor, themeRgb } from '@/lib/theme';
+import { THEME_CHANGE_EVENT } from '@/components/ui/ThemePicker';
 
 // Water background: the page sits on a water surface. Moving the mouse (or a finger)
 // makes ripples that spread, bounce and fade; an occasional small drop keeps it alive.
-// Also: depth gradient, rising bubbles, and a soft glow that follows the mouse (desktop).
+// Also: depth gradient and a few rising bubbles.
 // All colors come from the palette in index.css via themeColor() / themeRgb().
 export default function CyberBackground() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -19,19 +20,16 @@ export default function CyberBackground() {
         const isMobile = width < 768;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        const mouse = { x: width / 2, y: height / 2 };
-
-        const colors = {
+        const readColors = () => ({
             page: themeColor("page"),
             surface: themeColor("panel", 0.55), // lighter water near the top
             deep: "rgba(0, 0, 0, 0.35)",          // darker water near the bottom
-            glow: themeColor("brand", 0.06),
-            glowClear: themeColor("brand", 0),
-            bubbleFill: themeColor("sun", 0.18),
-            bubbleRim: themeColor("sun", 0.55),
-            bubbleShine: themeColor("sun", 0.8),
-        };
-        const [lightR, lightG, lightB] = themeRgb("brand"); // ripple highlights
+            bubbleFill: themeColor("sun", 0.12),
+            bubbleRim: themeColor("sun", 0.35),
+            bubbleShine: themeColor("sun", 0.5),
+            light: themeRgb("brand"), // ripple highlights
+        });
+        let colors = readColors();
 
         // --- RIPPLES ---
         // Classic two-buffer wave simulation on a low-resolution grid, scaled up smoothly.
@@ -97,7 +95,7 @@ export default function CyberBackground() {
                     const s = (cur[i - 1] - cur[i + 1]) + (cur[i - gw] - cur[i + gw]);
                     const p = i * 4;
                     if (s > 0) {
-                        data[p] = lightR; data[p + 1] = lightG; data[p + 2] = lightB;
+                        data[p] = colors.light[0]; data[p + 1] = colors.light[1]; data[p + 2] = colors.light[2];
                         data[p + 3] = Math.min(255, s * HIGHLIGHT);
                     } else {
                         data[p] = 0; data[p + 1] = 0; data[p + 2] = 0;
@@ -115,12 +113,12 @@ export default function CyberBackground() {
         const makeBubble = (startAnywhere: boolean): Bubble => ({
             x: Math.random() * width,
             y: startAnywhere ? Math.random() * height : height + 10,
-            r: Math.random() < 0.8 ? Math.random() * 1.6 + 0.6 : Math.random() * 2.5 + 2.2, // mostly small, a few bigger
+            r: Math.random() < 0.85 ? Math.random() * 1.2 + 0.5 : Math.random() * 1.5 + 2, // mostly tiny, a few small
             speed: Math.random() * 0.45 + 0.2,
             phase: Math.random() * Math.PI * 2,
             wobble: Math.random() * 0.6 + 0.2,
         });
-        const bubbles: Bubble[] = Array.from({ length: isMobile ? 35 : 80 }, () => makeBubble(true));
+        const bubbles: Bubble[] = Array.from({ length: isMobile ? 12 : 25 }, () => makeBubble(true));
 
         let depthGradient: CanvasGradient;
         let frameId = 0;
@@ -156,8 +154,6 @@ export default function CyberBackground() {
         };
 
         const handleMouseMove = (e: MouseEvent) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
             stir(e.clientX, e.clientY);
         };
         const handleMouseLeave = () => { lastPointer = null; };
@@ -166,6 +162,11 @@ export default function CyberBackground() {
             if (touch) stir(touch.clientX, touch.clientY);
         };
         const handleTouchEnd = () => { lastPointer = null; };
+        // Visitor picked another color theme: re-read the palette and rebuild gradients
+        const handleThemeChange = () => {
+            colors = readColors();
+            handleResize();
+        };
 
         window.addEventListener('resize', handleResize);
         window.addEventListener('mousemove', handleMouseMove);
@@ -173,6 +174,7 @@ export default function CyberBackground() {
         window.addEventListener('touchstart', handleTouchMove, { passive: true });
         window.addEventListener('touchmove', handleTouchMove, { passive: true });
         window.addEventListener('touchend', handleTouchEnd);
+        window.addEventListener(THEME_CHANGE_EVENT, handleThemeChange);
         handleResize();
 
         let nextDrop = 0;
@@ -198,17 +200,7 @@ export default function CyberBackground() {
                 }
             }
 
-            // 3. Glow (follows the mouse on desktop, fixed in the center on mobile)
-            const glowX = isMobile ? width / 2 : mouse.x;
-            const glowY = isMobile ? height / 2 : mouse.y;
-            const glowRadius = isMobile ? 300 : 400;
-            const glow = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, glowRadius);
-            glow.addColorStop(0, colors.glow);
-            glow.addColorStop(1, colors.glowClear);
-            ctx.fillStyle = glow;
-            ctx.fillRect(0, 0, width, height);
-
-            // 4. Bubbles rising and wobbling side to side
+            // 3. Bubbles rising and wobbling side to side
             for (let i = 0; i < bubbles.length; i++) {
                 const b = bubbles[i];
                 const x = b.x + Math.sin(t * 1.5 + b.phase) * b.wobble * 6;
@@ -247,6 +239,7 @@ export default function CyberBackground() {
             window.removeEventListener('touchstart', handleTouchMove);
             window.removeEventListener('touchmove', handleTouchMove);
             window.removeEventListener('touchend', handleTouchEnd);
+            window.removeEventListener(THEME_CHANGE_EVENT, handleThemeChange);
             cancelAnimationFrame(frameId);
         };
     }, []);

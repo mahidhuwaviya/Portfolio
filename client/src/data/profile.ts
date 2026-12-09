@@ -17,6 +17,8 @@ export interface Skill {
   name: string;
   /** Must match a SkillCategory id. */
   category: string;
+  /** Ids of projects that really use this skill. Leave out for general tools. */
+  usedIn?: string[];
 }
 
 export interface Experience {
@@ -36,6 +38,8 @@ export interface ProjectDetail {
   id: string;
   /** Card order on the page, lowest first. */
   order: number;
+  /** Shown as the big card at the top of Projects (use on one project). */
+  featured?: boolean;
   title: string;
   subtitle: string;
   period: string;
@@ -76,6 +80,8 @@ export interface Profile {
   headline: string;
   shortTitle: string;
   availability: string;
+  /** Hero typing line: "I build …". Each item must match a real project. */
+  focus?: string[];
   about: {
     /** Home page intro paragraph. */
     hero: string;
@@ -122,6 +128,9 @@ if (import.meta.env.DEV) {
     if (!catIds.has(s.category)) console.error(`[profile.json] skill "${s.name}" has unknown category "${s.category}"`);
   }
   const ids = profile.projects.map((p) => p.id);
+  for (const s of profile.skills) {
+    for (const id of s.usedIn ?? []) if (!ids.includes(id)) console.error(`[profile.json] skill "${s.name}" usedIn unknown project "${id}"`);
+  }
   const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
   if (dupes.length) console.error(`[profile.json] duplicate project ids: ${dupes.join(", ")}`);
 }
