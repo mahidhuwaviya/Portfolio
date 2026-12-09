@@ -1,12 +1,14 @@
-import { Globe, Smartphone, Cpu, Zap, Activity, Lock, MessageSquare } from "lucide-react";
+import { Globe, Smartphone, Cpu, Zap, Activity, Lock, MessageSquare, Layers } from "lucide-react";
+import type { ProjectDetail } from "@/data/profile";
 
 interface ProjectGraphicProps {
-  projectId: string;
-  title: string;
+  project: Pick<ProjectDetail, "id" | "title" | "tags" | "period">;
 }
 
-export default function ProjectGraphic({ projectId }: ProjectGraphicProps) {
-  switch (projectId) {
+// Hand-made graphics for known project ids; any new project gets GenericGraphic,
+// built only from its own title and tags so it never shows another project's details.
+export default function ProjectGraphic({ project }: ProjectGraphicProps) {
+  switch (project.id) {
     case "vvdx":
       return (
         <div className="w-full h-full bg-gradient-to-br from-[#1C3342]/40 via-[#0F0D0D] to-[#42421C]/20 p-4 flex flex-col justify-between relative overflow-hidden group-hover:scale-105 transition-transform duration-500 font-mono select-none rounded-2xl border border-[#87C9C1]/10">
@@ -127,7 +129,6 @@ export default function ProjectGraphic({ projectId }: ProjectGraphicProps) {
       );
 
     case "realtime-chat":
-    default:
       return (
         <div className="w-full h-full bg-gradient-to-br from-black via-[#1C3342]/40 to-black p-4 flex flex-col justify-between relative overflow-hidden group-hover:scale-105 transition-transform duration-500 font-mono select-none rounded-2xl border border-[#87C9C1]/10">
           {/* Header */}
@@ -157,5 +158,48 @@ export default function ProjectGraphic({ projectId }: ProjectGraphicProps) {
           </div>
         </div>
       );
+
+    default:
+      return <GenericGraphic project={project} />;
   }
+}
+
+function GenericGraphic({ project }: ProjectGraphicProps) {
+  const [first, second, ...rest] = project.tags;
+  return (
+    <div className="w-full h-full bg-gradient-to-br from-[#1C3342]/40 via-[#0F0D0D] to-black p-4 flex flex-col justify-between relative overflow-hidden group-hover:scale-105 transition-transform duration-500 font-mono select-none rounded-2xl border border-[#87C9C1]/10">
+      {/* Background Grid Pattern */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#87C9C10d_1px,transparent_1px),linear-gradient(to_bottom,#87C9C10d_1px,transparent_1px)] bg-[size:16px_16px]" />
+
+      {/* Header */}
+      <div className="relative z-10 flex items-center justify-between gap-2 text-[11px] text-[#87C9C1]/70 bg-black/60 px-3 py-1.5 rounded-lg border border-[#87C9C1]/20 backdrop-blur-md">
+        <span className="flex items-center gap-1.5 min-w-0">
+          <Layers className="w-3.5 h-3.5 text-[#87C9C1] shrink-0" />
+          <span className="truncate">{project.title}</span>
+        </span>
+        {first && (
+          <span className="shrink-0 text-[10px] text-[#87C9C1] bg-white/5 px-2 py-0.5 rounded border border-white/10 uppercase">
+            {first}
+          </span>
+        )}
+      </div>
+
+      {/* Stack chips */}
+      {rest.length > 0 && (
+        <div className="relative z-10 my-auto flex flex-wrap justify-center gap-1.5 py-2">
+          {rest.slice(0, 6).map((tag) => (
+            <span key={tag} className="px-2 py-1 rounded-md bg-black/70 border border-[#87C9C1]/30 text-[10px] text-[#87C9C1]">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Bottom info */}
+      <div className="relative z-10 flex items-center justify-between text-[10px] text-[#87C9C1]/50">
+        <span>{project.period}</span>
+        {second && <span className="text-[#87C9C1]">{second}</span>}
+      </div>
+    </div>
+  );
 }

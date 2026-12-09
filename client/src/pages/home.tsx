@@ -4,11 +4,14 @@ import { cn } from "@/lib/utils";
 import PeekingCat from "@/components/ui/PeekingCat";
 import CursorTrail from "@/components/ui/CursorTrail";
 import CyberBackground from "@/components/ui/CyberBackground";
-import ProjectModal, { ProjectDetail } from "@/components/ui/ProjectModal";
+import ProjectModal from "@/components/ui/ProjectModal";
 import CyberTerminal from "@/components/ui/CyberTerminal";
 import ResumeModal from "@/components/ui/ResumeModal";
 import ContactForm from "@/components/ui/ContactForm";
 import ProjectGraphic from "@/components/ui/ProjectGraphic";
+import { profile, type ProjectDetail } from "@/data/profile";
+
+const { contact } = profile;
 
 const sections = [
   { id: "about", label: "About" },
@@ -18,91 +21,6 @@ const sections = [
   { id: "education", label: "Education" },
   { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },
-];
-
-const projectsData: ProjectDetail[] = [
-  {
-    id: "vvdx",
-    title: "VVDx Web & Mobile Platforms",
-    subtitle: "Cross-platform enterprise web & mobile application modules",
-    period: "Jun 2026 – Aug 2026",
-    image: "assets/images/foodDeliveryApp.png",
-    tags: ["Next.js", "React Native", "Expo", "REST APIs", "TypeScript"],
-    description: "Contributed to web and mobile application initiatives, including VVDx Live and VVDx Kudos platforms. Built and enhanced responsive web interfaces and cross-platform mobile modules.",
-    highlights: [
-      "Built responsive web interfaces and cross-platform mobile modules for VVDx Live and VVDx Kudos.",
-      "Integrated frontend components with the platforms' REST APIs.",
-      "Gained hands-on cross-platform mobile development exposure and resolved technical bugs across live systems."
-    ]
-  },
-  {
-    id: "visual-hunt",
-    title: "VisualHunt",
-    subtitle: "Photo-to-product search: identify a product from an image, then find real shopping listings",
-    period: "Feb 2026 – Apr 2026",
-    image: "assets/images/ChatApp.png",
-    tags: ["Python", "FastAPI", "Gemini 2.0 Flash", "Groq (Llama 3.3)", "React 19", "TypeScript"],
-    description: "Take a photo or upload an image of a product: Gemini 2.0 Flash identifies the product, brand, category and tags as validated JSON, then Serper's shopping search returns real listings, with Amazon, Flipkart and Myntra matches ranked first. A Groq-powered shopping assistant streams its replies over Server-Sent Events.",
-    highlights: [
-      "FastAPI backend that sends the image to Gemini 2.0 Flash in JSON mode at low temperature, then validates the reply with Pydantic.",
-      "Retries Gemini service errors with backoff, returns 503 on quota errors instead of retrying, and rejects vague answers before searching.",
-      "Uses Serper's shopping search through async httpx to find real listings, so the results aren't invented by a model.",
-      "Groq Llama 3.3 70B chat streamed to the browser over SSE, with per-route rate limits (slowapi) to protect API quota.",
-      "React 19 frontend with camera capture or file upload and TanStack Query; a larger Lovable-built UI explores auth and a marketplace."
-    ],
-    architecture: {
-      backend: "FastAPI (Python), Pydantic, httpx, slowapi",
-      frontend: "React 19, TanStack Router & Query, Tailwind",
-      database: "None: stateless (Gemini → Serper per request)",
-      apiEndpoints: ["POST /api/v1/hunt/image", "POST /api/v1/hunt/text", "POST /api/v1/chat/ai/stream", "GET /health"]
-    },
-    githubUrl: "https://github.com/mahidhuwaviya/VisualSearchProject"
-  },
-  {
-    id: "health-tracker",
-    title: "Health Tracker App",
-    subtitle: "Spring Boot fitness tracker: meals, water, workouts and walking on one dashboard",
-    period: "Oct 2025 – Nov 2025",
-    image: "assets/images/HealthTracker.png",
-    tags: ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "React", "TypeScript"],
-    description: "Log meals, water, workouts and walking, and see them on a dashboard with today, weekly, monthly and custom-range views. Built with Spring Boot 3 and Spring Security on the backend and React + TypeScript on the frontend.",
-    highlights: [
-      "Stateless JWT authentication stored in an HttpOnly, Secure cookie, checked by a custom filter in the Spring Security chain.",
-      "Google OAuth2 login kept stateless with a cookie-based authorization-request store; passwords hashed with BCrypt plus a server-side pepper.",
-      "Data endpoints take the user's identity from the authenticated principal, not from request parameters.",
-      "JPA data model (profile → daily logs → entries) with date-range queries; nutrients from USDA FoodData Central, exercise GIFs from ExerciseDB.",
-      "Dockerised backend on Render (PostgreSQL on Supabase); React + TanStack Query + Recharts frontend on Vercel."
-    ],
-    architecture: {
-      backend: "Spring Boot 3.4, Spring Security, JPA/Hibernate",
-      frontend: "React 18, TypeScript, shadcn/ui, Recharts",
-      database: "PostgreSQL (Supabase)",
-      apiEndpoints: ["POST /api/auth/userVerification", "POST /api/meal/logMeal", "POST /api/workouts/logExercise", "POST /api/water/waterLog", "GET /api/dashboard/summary/today"]
-    },
-    githubUrl: "https://github.com/mahidhuwaviya/HealthTrackerApp-Backend.git",
-    liveUrl: "https://health-tracker-app-frontend.vercel.app/"
-  },
-  {
-    id: "realtime-chat",
-    title: "Real-time Chat Application",
-    subtitle: "One-to-one instant messaging with Socket.io",
-    period: "Sep 2024 – Oct 2024",
-    image: "assets/images/ChatApp.png",
-    tags: ["React", "Node.js", "Express", "Socket.io", "MongoDB", "bcrypt"],
-    description: "A one-to-one messaging app. Messages are saved to MongoDB first and then pushed to the recipient over Socket.io, so they aren't lost if the recipient is offline.",
-    highlights: [
-      "Live delivery over Socket.io, routing each message to the recipient's socket through an in-memory map of online users.",
-      "Messages saved to MongoDB through a REST API before they're emitted, and the conversation history reloads when a chat opens.",
-      "Passwords hashed with bcrypt; Mongoose models for users and messages, with timestamps."
-    ],
-    architecture: {
-      backend: "Node.js, Express & Socket.io",
-      frontend: "React, styled-components",
-      database: "MongoDB with Mongoose",
-      apiEndpoints: ["POST /api/auth/register", "POST /api/auth/login", "POST /api/messages/addMessage", "POST /api/messages/getMessage"]
-    },
-    githubUrl: "https://github.com/mahidhuwaviya/Project2-ChaptApp.git"
-  }
 ];
 
 export default function Home() {
@@ -157,36 +75,11 @@ export default function Home() {
     }
   };
 
-  const allSkills = [
-    { name: "Java (Core/J2EE)", cat: "Languages" },
-    { name: "JavaScript (ES6+)", cat: "Languages" },
-    { name: "Python", cat: "Languages" },
-    { name: "HTML5 / CSS3", cat: "Languages" },
-    { name: "TypeScript", cat: "Languages" },
-    { name: "Spring Boot", cat: "Backend" },
-    { name: "Spring Security", cat: "Backend" },
-    { name: "Node.js", cat: "Backend" },
-    { name: "Express.js", cat: "Backend" },
-    { name: "RESTful APIs", cat: "Backend" },
-    { name: "FastAPI", cat: "Backend" },
-    { name: "React.js", cat: "Frontend" },
-    { name: "Next.js", cat: "Frontend" },
-    { name: "React Native", cat: "Frontend" },
-    { name: "Expo Framework", cat: "Frontend" },
-    { name: "PostgreSQL", cat: "Databases" },
-    { name: "MySQL", cat: "Databases" },
-    { name: "MongoDB", cat: "Databases" },
-    { name: "Supabase", cat: "Databases" },
-    { name: "Git & GitHub", cat: "Tools" },
-    { name: "Postman", cat: "Tools" },
-    { name: "Eclipse / VS Code", cat: "Tools" },
-    { name: "Docker", cat: "Tools" },
-    { name: "Vercel / Render", cat: "Tools" }
-  ];
+  const allSkills = profile.skills;
 
   const filteredSkills = techCategory === "All" 
     ? allSkills 
-    : allSkills.filter(s => s.cat === techCategory);
+    : allSkills.filter(s => s.category === techCategory);
 
   return (
     <div className="flex h-screen overflow-hidden bg-[#0F0D0D] relative font-sans">
@@ -239,13 +132,13 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-6 mt-8">
-            <a href="mailto:mahi.dhuwaviya.04@gmail.com" className="p-3 bg-white/5 rounded-full border border-white/10 min-h-[48px] min-w-[48px] flex items-center justify-center" aria-label="Email">
+            <a href={`mailto:${contact.email}`} className="p-3 bg-white/5 rounded-full border border-white/10 min-h-[48px] min-w-[48px] flex items-center justify-center" aria-label="Email">
               <Mail className="w-5 h-5 text-[#87C9C1]/70" />
             </a>
-            <a href="https://www.linkedin.com/in/mahi-jain-b372022a6/" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 rounded-full border border-white/10 min-h-[48px] min-w-[48px] flex items-center justify-center" aria-label="LinkedIn">
+            <a href={contact.linkedin.url} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 rounded-full border border-white/10 min-h-[48px] min-w-[48px] flex items-center justify-center" aria-label="LinkedIn">
               <Linkedin className="w-5 h-5 text-[#87C9C1]/70" />
             </a>
-            <a href="https://github.com/mahidhuwaviya" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 rounded-full border border-white/10 min-h-[48px] min-w-[48px] flex items-center justify-center" aria-label="GitHub">
+            <a href={contact.github.url} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 rounded-full border border-white/10 min-h-[48px] min-w-[48px] flex items-center justify-center" aria-label="GitHub">
               <Github className="w-5 h-5 text-[#87C9C1]/70" />
             </a>
           </div>
@@ -259,7 +152,7 @@ export default function Home() {
         </div>
         <div>
           <p className="text-[#87C9C1]/40 text-[10px] nav-item uppercase tracking-widest leading-none">Portfolio</p>
-          <p className="text-[#87C9C1]/80 text-sm font-semibold leading-tight">Mahi Dhuwaviya</p>
+          <p className="text-[#87C9C1]/80 text-sm font-semibold leading-tight">{profile.name}</p>
         </div>
       </header>
 
@@ -271,22 +164,22 @@ export default function Home() {
         {/* ── ABOUT SECTION ───────────────────────────────────────────────── */}
         <section id="about" className="flex flex-col justify-center min-h-screen md:min-h-[60vh] relative z-20">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-[#87C9C1] w-fit mb-4">
-            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" /> Available for Full-Stack & Backend Roles
+            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" /> {profile.availability}
           </div>
 
           <h1 className="text-[2.2rem] md:text-[4rem] font-bold mb-3 md:mb-4 text-[#87C9C1] leading-tight">
-            Mahi Dhuwaviya
+            {profile.name}
           </h1>
           <h2 className="text-lg md:text-2xl text-[#87C9C1] font-medium mb-5 md:mb-6">
-            BCA Graduate & Full-Stack / Backend Developer
+            {profile.headline}
           </h2>
           <p className="text-base md:text-lg text-[#87C9C1]/80 leading-relaxed max-w-2xl mb-8">
-            Motivated BCA Graduate (CGPA: 8.40/10) with hands-on experience building web applications and cross-platform mobile solutions. Proficient in Java (Spring Boot), MERN Stack (Node.js/React), FastAPI, and RESTful API integrations.
+            {profile.about.hero}
           </p>
 
           <div className="flex flex-wrap gap-4 text-xs font-mono text-[#87C9C1]/70 mb-8">
-            <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-[#87C9C1]" /> Indore, India</span>
-            <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-[#87C9C1]" /> mahi.dhuwaviya.04@gmail.com</span>
+            <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-[#87C9C1]" /> {contact.location}</span>
+            <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-[#87C9C1]" /> {contact.email}</span>
           </div>
 
           {/* CTA Buttons */}
@@ -325,7 +218,7 @@ export default function Home() {
           </div>
 
           <div className="space-y-6 md:space-y-8">
-            {projectsData.map((project) => (
+            {profile.projects.map((project) => (
               <div 
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
@@ -333,7 +226,7 @@ export default function Home() {
               >
                 {/* Customized Project Graphic Left Side on Desktop */}
                 <div className="w-full md:w-5/12 h-44 md:h-auto min-h-[190px] shrink-0 relative">
-                  <ProjectGraphic projectId={project.id} title={project.title} />
+                  <ProjectGraphic project={project} />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 flex items-center justify-center rounded-2xl">
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-black/80 text-[#87C9C1] text-[11px] font-mono px-3 py-1.5 rounded-full border border-[#87C9C1]/40 backdrop-blur-md">
                       View Architecture ↗
@@ -381,7 +274,7 @@ export default function Home() {
             
             {/* Category Filter Tabs */}
             <div className="flex flex-wrap gap-2 mb-8">
-              {["All", "Languages", "Backend", "Frontend", "Databases", "Tools"].map((cat) => (
+              {["All", ...profile.skillCategories.map((c) => c.id)].map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setTechCategory(cat)}
@@ -407,7 +300,7 @@ export default function Home() {
                     {tech.name}
                   </span>
                   <span className="text-[10px] text-[#87C9C1]/40 font-mono mt-1 uppercase tracking-wider">
-                    {tech.cat}
+                    {tech.category}
                   </span>
                 </div>
               ))}
@@ -419,57 +312,48 @@ export default function Home() {
         <section id="experience" className="min-h-[60vh]">
           <h2 className="text-[2rem] md:text-[4rem] font-bold mb-8 md:mb-12 text-[#87C9C1]">Experience</h2>
           <div className="space-y-10 md:space-y-14">
-
-            {/* Viionn Labs */}
-            <div className="group relative pl-6 md:pl-8 border-l-2 border-[#87C9C1]/40 hover:border-[#87C9C1] transition-all duration-500">
-              <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#0F0D0D] border-2 border-[#87C9C1] group-hover:bg-[#87C9C1] transition-all" />
-              <h3 className="text-xl md:text-2xl font-bold text-white mb-1">Full-Stack Developer Intern</h3>
-              <p className="text-[#87C9C1] font-mono text-xs md:text-sm mb-2">Viionn Labs • Sep 2026 – Present • Indore, India</p>
-              <ul className="text-[#87C9C1]/80 leading-relaxed text-sm md:text-base space-y-2 list-disc pl-4">
-                <li>Engineered frontend UI enhancements and added key interactive features for client web platforms, including CaseBasix.</li>
-                <li>Diagnosed, debugged, and refactored client codebase issues to improve overall platform stability and usability.</li>
-                <li>Collaborated directly on client projects to deliver tailored full-stack solutions and optimize application workflows.</li>
-              </ul>
-            </div>
-
-            {/* VVDx */}
-            <div className="group relative pl-6 md:pl-8 border-l-2 border-[#87C9C1]/30 hover:border-[#87C9C1] transition-all duration-500">
-              <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#0F0D0D] border-2 border-[#87C9C1]/50 group-hover:bg-[#87C9C1] transition-all" />
-              <h3 className="text-xl md:text-2xl font-bold text-white mb-1">Web Developer Intern</h3>
-              <p className="text-[#87C9C1] font-mono text-xs md:text-sm mb-2">VVD Vidyavardhani Private Limited (VVDx) • Jun 2026 – Aug 2026 • Indore, India</p>
-              <ul className="text-[#87C9C1]/80 leading-relaxed text-sm md:text-base space-y-2 list-disc pl-4">
-                <li>Contributed to web and mobile application initiatives, including VVDx Live and VVDx Kudos platforms.</li>
-                <li>Developed responsive user interfaces, integrated frontend components with REST APIs, and improved backend data handling.</li>
-                <li>Gained hands-on cross-platform mobile development exposure and resolved technical bugs across live systems.</li>
-              </ul>
-            </div>
-
-            {/* Ypsilon IT Solutions */}
-            <div className="group relative pl-6 md:pl-8 border-l-2 border-[#87C9C1]/20 hover:border-[#87C9C1] transition-all duration-500">
-              <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#0F0D0D] border-2 border-[#87C9C1]/30 group-hover:bg-[#87C9C1] transition-all" />
-              <h3 className="text-xl md:text-2xl font-bold text-white mb-1">Java Intern</h3>
-              <p className="text-[#87C9C1] font-mono text-xs md:text-sm mb-2">Ypsilon IT Solutions Pvt. Ltd. • Oct 2025 – Nov 2025 • Indore, India</p>
-              <ul className="text-[#87C9C1]/80 leading-relaxed text-sm md:text-base space-y-2 list-disc pl-4">
-                <li>Built the Health Tracker backend with Spring Boot, Spring Security (JWT cookie auth + Google OAuth2) and JPA.</li>
-                <li>Designed the relational data model for meal, water, workout and walking logs (MySQL, later migrated to PostgreSQL).</li>
-              </ul>
-            </div>
-
+            {profile.experience.map((job, i) => (
+              <div
+                key={job.company + job.period}
+                className={cn(
+                  "group relative pl-6 md:pl-8 border-l-2 hover:border-[#87C9C1] transition-all duration-500",
+                  ["border-[#87C9C1]/40", "border-[#87C9C1]/30"][i] ?? "border-[#87C9C1]/20"
+                )}
+              >
+                <div
+                  className={cn(
+                    "absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#0F0D0D] border-2 group-hover:bg-[#87C9C1] transition-all",
+                    ["border-[#87C9C1]", "border-[#87C9C1]/50"][i] ?? "border-[#87C9C1]/30"
+                  )}
+                />
+                <h3 className="text-xl md:text-2xl font-bold text-white mb-1">{job.role}</h3>
+                <p className="text-[#87C9C1] font-mono text-xs md:text-sm mb-2">{job.company} • {job.period} • {job.location}</p>
+                <ul className="text-[#87C9C1]/80 leading-relaxed text-sm md:text-base space-y-2 list-disc pl-4">
+                  {job.bullets.map((b) => <li key={b}>{b}</li>)}
+                </ul>
+              </div>
+            ))}
           </div>
         </section>
 
         {/* ── EDUCATION SECTION ───────────────────────────────────────────── */}
         <section id="education" className="min-h-[40vh]">
           <h2 className="text-[2rem] md:text-[4rem] font-bold mb-8 text-[#87C9C1]">Education</h2>
-          <div className="group p-6 md:p-8 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md hover:border-[#87C9C1]/30 transition-all">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
-              <h3 className="text-xl md:text-2xl font-bold text-white">Bachelor of Computer Applications (BCA)</h3>
-              <span className="text-[#87C9C1] font-mono text-xs md:text-sm">Jul 2023 – Jul 2026 • Noida, India</span>
-            </div>
-            <p className="text-[#87C9C1]/80 font-mono text-sm mb-3">Amity University Online</p>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#87C9C1]/10 text-[#87C9C1] text-xs font-mono border border-[#87C9C1]/20">
-              Graduated with Cumulative GPA: 8.40 / 10.0 (84.00%)
-            </div>
+          <div className="space-y-4">
+            {profile.education.map((edu) => (
+              <div key={edu.degree + edu.school} className="group p-6 md:p-8 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md hover:border-[#87C9C1]/30 transition-all">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
+                  <h3 className="text-xl md:text-2xl font-bold text-white">{edu.degree}</h3>
+                  <span className="text-[#87C9C1] font-mono text-xs md:text-sm">{edu.period} • {edu.location}</span>
+                </div>
+                <p className="text-[#87C9C1]/80 font-mono text-sm mb-3">{edu.school}</p>
+                {edu.grade && (
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#87C9C1]/10 text-[#87C9C1] text-xs font-mono border border-[#87C9C1]/20">
+                    Graduated with {edu.grade}
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </section>
 
@@ -477,32 +361,16 @@ export default function Home() {
         <section id="certifications" className="min-h-[40vh]">
           <h2 className="text-[2rem] md:text-[4rem] font-bold mb-8 text-[#87C9C1]">Certifications & Honors</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-6 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md space-y-2 hover:border-[#87C9C1]/30 transition-all">
-              <Award className="w-8 h-8 text-[#87C9C1]" />
-              <h3 className="text-base font-bold text-white">Generative AI Award</h3>
-              <p className="text-xs font-mono text-[#87C9C1]/60">Google Cloud Hackathon • Jan 2026</p>
-              <p className="text-xs text-[#87C9C1]/80 leading-relaxed">
-                Recognized for innovative AI prototype applications in legal documentation analysis.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md space-y-2 hover:border-[#87C9C1]/30 transition-all">
-              <Award className="w-8 h-8 text-[#87C9C1]" />
-              <h3 className="text-base font-bold text-white">J2EE Certification</h3>
-              <p className="text-xs font-mono text-[#87C9C1]/60">Universal Informatics • Oct-Nov 2025</p>
-              <p className="text-xs text-[#87C9C1]/80 leading-relaxed">
-                Award of achievement for proficiency in Java Enterprise Edition.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md space-y-2 hover:border-[#87C9C1]/30 transition-all">
-              <Award className="w-8 h-8 text-[#87C9C1]" />
-              <h3 className="text-base font-bold text-white">C/C++ Certification</h3>
-              <p className="text-xs font-mono text-[#87C9C1]/60">Universal Informatics • Jan-Apr 2025</p>
-              <p className="text-xs text-[#87C9C1]/80 leading-relaxed">
-                Award of achievement for completing structured programming training.
-              </p>
-            </div>
+            {profile.certifications.map((cert) => (
+              <div key={cert.title} className="p-6 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md space-y-2 hover:border-[#87C9C1]/30 transition-all">
+                <Award className="w-8 h-8 text-[#87C9C1]" />
+                <h3 className="text-base font-bold text-white">{cert.title}</h3>
+                <p className="text-xs font-mono text-[#87C9C1]/60">{cert.issuer} • {cert.date}</p>
+                <p className="text-xs text-[#87C9C1]/80 leading-relaxed">
+                  {cert.description}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -514,13 +382,13 @@ export default function Home() {
       {/* ── BOTTOM NAVIGATION BAR — Mobile Only ─────────────────── */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-between px-5 py-3 md:hidden mobile-bottom-nav">
         <div className="flex items-center gap-1">
-          <a href="mailto:mahi.dhuwaviya.04@gmail.com" className="p-3 text-[#87C9C1]/60 hover:text-[#87C9C1]" aria-label="Email">
+          <a href={`mailto:${contact.email}`} className="p-3 text-[#87C9C1]/60 hover:text-[#87C9C1]" aria-label="Email">
             <Mail className="w-5 h-5" />
           </a>
-          <a href="https://www.linkedin.com/in/mahi-jain-b372022a6/" target="_blank" rel="noopener noreferrer" className="p-3 text-[#87C9C1]/60 hover:text-[#87C9C1]" aria-label="LinkedIn">
+          <a href={contact.linkedin.url} target="_blank" rel="noopener noreferrer" className="p-3 text-[#87C9C1]/60 hover:text-[#87C9C1]" aria-label="LinkedIn">
             <Linkedin className="w-5 h-5" />
           </a>
-          <a href="https://github.com/mahidhuwaviya" target="_blank" rel="noopener noreferrer" className="p-3 text-[#87C9C1]/60 hover:text-[#87C9C1]" aria-label="GitHub">
+          <a href={contact.github.url} target="_blank" rel="noopener noreferrer" className="p-3 text-[#87C9C1]/60 hover:text-[#87C9C1]" aria-label="GitHub">
             <Github className="w-5 h-5" />
           </a>
         </div>
@@ -547,8 +415,8 @@ export default function Home() {
           <div className="w-20 h-20 relative">
             <PeekingCat />
           </div>
-          <h2 className="text-white font-bold text-lg mt-2">Mahi Dhuwaviya</h2>
-          <p className="text-xs font-mono text-[#87C9C1]/60">Full-Stack & Backend Dev</p>
+          <h2 className="text-white font-bold text-lg mt-2">{profile.name}</h2>
+          <p className="text-xs font-mono text-[#87C9C1]/60">{profile.shortTitle}</p>
         </div>
 
         {/* Desktop Navigation Links */}
@@ -580,13 +448,13 @@ export default function Home() {
 
         {/* Social Links */}
         <div className="flex justify-center items-center gap-8 pb-4 border-t border-[#87C9C1]/10 pt-8 w-full max-w-xs">
-          <a href="mailto:mahi.dhuwaviya.04@gmail.com" className="group" title="Email Mahi">
+          <a href={`mailto:${contact.email}`} className="group" title="Email">
             <Mail className="w-5 h-5 text-[#87C9C1]/40 group-hover:text-[#87C9C1] transition-all transform group-hover:-translate-y-1" />
           </a>
-          <a href="https://www.linkedin.com/in/mahi-jain-b372022a6/" target="_blank" rel="noopener noreferrer" className="group" title="LinkedIn Profile">
+          <a href={contact.linkedin.url} target="_blank" rel="noopener noreferrer" className="group" title="LinkedIn Profile">
             <Linkedin className="w-5 h-5 text-[#87C9C1]/40 group-hover:text-[#87C9C1] transition-all transform group-hover:-translate-y-1" />
           </a>
-          <a href="https://github.com/mahidhuwaviya" target="_blank" rel="noopener noreferrer" className="group" title="GitHub Profile">
+          <a href={contact.github.url} target="_blank" rel="noopener noreferrer" className="group" title="GitHub Profile">
             <Github className="w-5 h-5 text-[#87C9C1]/40 group-hover:text-[#87C9C1] transition-all transform group-hover:-translate-y-1" />
           </a>
         </div>

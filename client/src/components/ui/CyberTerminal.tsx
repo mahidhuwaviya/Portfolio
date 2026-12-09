@@ -1,5 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { Terminal, X, Minimize2, Maximize2, Send } from "lucide-react";
+import { profile, skillsByCategory } from "@/data/profile";
+
+const { contact } = profile;
 
 interface CommandLog {
   id: string;
@@ -16,7 +19,7 @@ export default function CyberTerminal() {
       id: "welcome",
       output: (
         <div className="space-y-1 text-[#87C9C1]">
-          <p className="font-bold">⚡ Portfolio Shell (Mahi Dhuwaviya - Full-Stack Developer)</p>
+          <p className="font-bold">⚡ Portfolio Shell ({profile.name} - Full-Stack Developer)</p>
           <p className="text-xs text-[#87C9C1]/60">Type <span className="text-white underline font-bold">help</span> to list available commands. Try <span className="text-white underline font-bold">cat</span> or <span className="text-white underline font-bold">whoami</span>!</p>
         </div>
       ),
@@ -46,7 +49,7 @@ export default function CyberTerminal() {
       case "help":
         outputNode = (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono py-1">
-            <div><span className="text-[#87C9C1] font-bold">whoami</span> - About Mahi Dhuwaviya</div>
+            <div><span className="text-[#87C9C1] font-bold">whoami</span> - About {profile.name}</div>
             <div><span className="text-[#87C9C1] font-bold">skills</span> - List Technical Skills</div>
             <div><span className="text-[#87C9C1] font-bold">projects</span> - View Key Projects</div>
             <div><span className="text-[#87C9C1] font-bold">experience</span> - Internship History</div>
@@ -61,9 +64,9 @@ export default function CyberTerminal() {
       case "whoami":
         outputNode = (
           <div className="text-xs space-y-1 py-1 text-[#87C9C1]/90">
-            <p className="font-bold text-white">Mahi Dhuwaviya — Full-Stack & Backend Developer</p>
-            <p>BCA Graduate (8.40/10 CGPA) at Amity University Online. Experienced in Java (Spring Boot), REST APIs, MERN Stack (Node.js/React), and FastAPI.</p>
-            <p className="text-[#87C9C1]/60">Based in Indore, India • Open for Full-Stack & Backend Engineering Roles.</p>
+            <p className="font-bold text-white">{profile.name} — {profile.headline}</p>
+            <p>{profile.about.short}</p>
+            <p className="text-[#87C9C1]/60">Based in {contact.location} • {profile.about.lookingFor}</p>
           </div>
         );
         break;
@@ -71,11 +74,9 @@ export default function CyberTerminal() {
       case "skills":
         outputNode = (
           <div className="text-xs space-y-1 py-1">
-            <p><span className="text-[#87C9C1] font-bold">Languages:</span> JavaScript (ES6+), TypeScript, Java (Core/Advanced/J2EE), HTML5, Python</p>
-            <p><span className="text-[#87C9C1] font-bold">Backend:</span> Spring Boot, Spring Security, Node.js, Express.js, RESTful APIs, FastAPI</p>
-            <p><span className="text-[#87C9C1] font-bold">Frontend & Mobile:</span> React.js, Next.js, React Native, Expo</p>
-            <p><span className="text-[#87C9C1] font-bold">Databases:</span> PostgreSQL, MySQL, MongoDB, Supabase</p>
-            <p><span className="text-[#87C9C1] font-bold">Tools & DevOps:</span> Git, GitHub, Docker, Postman, Eclipse, VS Code, Render, Vercel</p>
+            {skillsByCategory.filter((c) => c.skills.length > 0).map((cat) => (
+              <p key={cat.id}><span className="text-[#87C9C1] font-bold">{cat.label}:</span> {cat.skills.join(", ")}</p>
+            ))}
           </div>
         );
         break;
@@ -83,22 +84,12 @@ export default function CyberTerminal() {
       case "projects":
         outputNode = (
           <div className="text-xs space-y-2 py-1">
-            <div>
-              <span className="text-white font-bold">1. VVDx Web & Mobile Platforms</span> (Next.js, React Native, Expo, REST APIs)
-              <p className="text-[#87C9C1]/70">Built responsive web interfaces & cross-platform mobile modules for VVDx Live & VVDx Kudos.</p>
-            </div>
-            <div>
-              <span className="text-white font-bold">2. VisualHunt</span> (Python, FastAPI, Gemini 2.0 Flash, Groq, React)
-              <p className="text-[#87C9C1]/70">Photo-to-product search: Gemini identifies the product, Serper finds real listings, and Groq powers a streaming shopping assistant.</p>
-            </div>
-            <div>
-              <span className="text-white font-bold">3. Health Tracker</span> (Java, Spring Boot, Spring Security, PostgreSQL)
-              <p className="text-[#87C9C1]/70">Meal, water, workout and walking tracker with JWT cookie auth and Google OAuth2 login.</p>
-            </div>
-            <div>
-              <span className="text-white font-bold">4. Real-time Chat App</span> (React, Node.js, Socket.io, MongoDB)
-              <p className="text-[#87C9C1]/70">One-to-one messaging: saved to MongoDB, then delivered live over Socket.io.</p>
-            </div>
+            {profile.projects.map((proj, i) => (
+              <div key={proj.id}>
+                <span className="text-white font-bold">{i + 1}. {proj.title}</span> ({proj.tags.join(", ")})
+                <p className="text-[#87C9C1]/70">{proj.summary ?? proj.subtitle}</p>
+              </div>
+            ))}
           </div>
         );
         break;
@@ -106,27 +97,25 @@ export default function CyberTerminal() {
       case "experience":
         outputNode = (
           <div className="text-xs space-y-2 py-1">
-            <div>
-              <p className="font-bold text-white">Full-Stack Developer Intern @ Viionn Labs (Sep 2026 – Present)</p>
-              <p className="text-[#87C9C1]/70">Engineered frontend UI enhancements for client web platforms including CaseBasix; refactored core client codebases.</p>
-            </div>
-            <div>
-              <p className="font-bold text-white">Web Developer Intern @ VVDx (Jun 2026 – Aug 2026)</p>
-              <p className="text-[#87C9C1]/70">Developed web & mobile platforms (VVDx Live, VVDx Kudos) and REST API backend integrations.</p>
-            </div>
-            <div>
-              <p className="font-bold text-white">Java Intern @ Ypsilon IT Solutions (Oct 2025 – Nov 2025)</p>
-              <p className="text-[#87C9C1]/70">Built the Health Tracker backend with Spring Boot, Spring Security and JPA.</p>
-            </div>
+            {profile.experience.map((job) => (
+              <div key={job.company + job.period}>
+                <p className="font-bold text-white">{job.role} @ {job.companyShort} ({job.period})</p>
+                <p className="text-[#87C9C1]/70">{job.summary ?? job.bullets[0]}</p>
+              </div>
+            ))}
           </div>
         );
         break;
 
       case "education":
         outputNode = (
-          <div className="text-xs py-1">
-            <p className="font-bold text-white">Bachelor of Computer Applications (BCA) - Amity University Online</p>
-            <p className="text-[#87C9C1]/80">Jul 2023 – Jul 2026 • Cumulative GPA: 8.40 / 10.0 (84.00%) • Noida, India</p>
+          <div className="text-xs space-y-2 py-1">
+            {profile.education.map((edu) => (
+              <div key={edu.degree + edu.school}>
+                <p className="font-bold text-white">{edu.degree} - {edu.school}</p>
+                <p className="text-[#87C9C1]/80">{[edu.period, edu.grade, edu.location].filter(Boolean).join(" • ")}</p>
+              </div>
+            ))}
           </div>
         );
         break;
@@ -134,10 +123,10 @@ export default function CyberTerminal() {
       case "contact":
         outputNode = (
           <div className="text-xs space-y-1 py-1">
-            <p>📧 Email: <a href="mailto:mahi.dhuwaviya.04@gmail.com" className="text-white underline">mahi.dhuwaviya.04@gmail.com</a></p>
-            <p>💼 LinkedIn: <a href="https://www.linkedin.com/in/mahi-jain-b372022a6/" target="_blank" rel="noreferrer" className="text-white underline">mahi-jain-b372022a6</a></p>
-            <p>🐙 GitHub: <a href="https://github.com/mahidhuwaviya" target="_blank" rel="noreferrer" className="text-white underline">mahidhuwaviya</a></p>
-            <p>📍 Indore, India</p>
+            <p>📧 Email: <a href={`mailto:${contact.email}`} className="text-white underline">{contact.email}</a></p>
+            <p>💼 LinkedIn: <a href={contact.linkedin.url} target="_blank" rel="noreferrer" className="text-white underline">{contact.linkedin.handle}</a></p>
+            <p>🐙 GitHub: <a href={contact.github.url} target="_blank" rel="noreferrer" className="text-white underline">{contact.github.handle}</a></p>
+            <p>📍 {contact.location}</p>
           </div>
         );
         break;

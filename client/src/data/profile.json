@@ -1,0 +1,216 @@
+{
+  "$schema": "./profile.schema.json",
+  "name": "Mahi Dhuwaviya",
+  "headline": "BCA Graduate & Full-Stack / Backend Developer",
+  "shortTitle": "Full-Stack & Backend Dev",
+  "availability": "Available for Full-Stack & Backend Roles",
+  "about": {
+    "hero": "Motivated BCA Graduate (CGPA: 8.40/10) with hands-on experience building web applications and cross-platform mobile solutions. Proficient in Java (Spring Boot), MERN Stack (Node.js/React), FastAPI, and RESTful API integrations.",
+    "objective": "Motivated BCA Graduate and Full-Stack Developer with hands-on experience delivering client-facing web applications and cross-platform mobile solutions. Proficient in MERN stack, Java (Spring Boot) and API integrations. Passionate about contributing to robust backend workflows, responsive UI/UX enhancements, and scalable system architecture in fast-paced engineering teams.",
+    "short": "BCA Graduate (8.40/10 CGPA) at Amity University Online. Experienced in Java (Spring Boot), REST APIs, MERN Stack (Node.js/React), and FastAPI.",
+    "lookingFor": "Open for Full-Stack & Backend Engineering Roles."
+  },
+  "contact": {
+    "email": "mahi.dhuwaviya.04@gmail.com",
+    "location": "Indore, India",
+    "linkedin": {
+      "url": "https://www.linkedin.com/in/mahi-jain-b372022a6/",
+      "handle": "mahi-jain-b372022a6"
+    },
+    "github": {
+      "url": "https://github.com/mahidhuwaviya",
+      "handle": "mahidhuwaviya"
+    }
+  },
+  "resumeUrl": "https://drive.google.com/file/d/1Z8LaTiu84tQ1Zc--9AywuBDE3fbdt7ms/view",
+  "skillCategories": [
+    { "id": "Languages", "label": "Languages" },
+    { "id": "Backend", "label": "Backend" },
+    { "id": "Frontend", "label": "Frontend & Mobile" },
+    { "id": "Databases", "label": "Databases" },
+    { "id": "Tools", "label": "Tools & DevOps" }
+  ],
+  "skills": [
+    { "name": "Java (Core/J2EE)", "category": "Languages" },
+    { "name": "JavaScript (ES6+)", "category": "Languages" },
+    { "name": "Python", "category": "Languages" },
+    { "name": "HTML5 / CSS3", "category": "Languages" },
+    { "name": "TypeScript", "category": "Languages" },
+    { "name": "Spring Boot", "category": "Backend" },
+    { "name": "Spring Security", "category": "Backend" },
+    { "name": "Node.js", "category": "Backend" },
+    { "name": "Express.js", "category": "Backend" },
+    { "name": "RESTful APIs", "category": "Backend" },
+    { "name": "FastAPI", "category": "Backend" },
+    { "name": "React.js", "category": "Frontend" },
+    { "name": "Next.js", "category": "Frontend" },
+    { "name": "React Native", "category": "Frontend" },
+    { "name": "Expo Framework", "category": "Frontend" },
+    { "name": "PostgreSQL", "category": "Databases" },
+    { "name": "MySQL", "category": "Databases" },
+    { "name": "MongoDB", "category": "Databases" },
+    { "name": "Supabase", "category": "Databases" },
+    { "name": "Git & GitHub", "category": "Tools" },
+    { "name": "Postman", "category": "Tools" },
+    { "name": "Eclipse / VS Code", "category": "Tools" },
+    { "name": "Docker", "category": "Tools" },
+    { "name": "Vercel / Render", "category": "Tools" }
+  ],
+  "experience": [
+    {
+      "role": "Full-Stack Developer Intern",
+      "company": "Viionn Labs",
+      "companyShort": "Viionn Labs",
+      "period": "Sep 2026 – Present",
+      "location": "Indore, India",
+      "bullets": [
+        "Engineered frontend UI enhancements and added key interactive features for client web platforms, including CaseBasix.",
+        "Diagnosed, debugged, and refactored client codebase issues to improve overall platform stability and usability.",
+        "Collaborated directly on client projects to deliver tailored full-stack solutions and optimize application workflows."
+      ],
+      "summary": "Engineered frontend UI enhancements for client web platforms including CaseBasix; refactored core client codebases."
+    },
+    {
+      "role": "Web Developer Intern",
+      "company": "VVD Vidyavardhani Private Limited (VVDx)",
+      "companyShort": "VVDx",
+      "period": "Jun 2026 – Aug 2026",
+      "location": "Indore, India",
+      "bullets": [
+        "Contributed to web and mobile application initiatives, including VVDx Live and VVDx Kudos platforms.",
+        "Developed responsive user interfaces, integrated frontend components with REST APIs, and improved backend data handling.",
+        "Gained hands-on cross-platform mobile development exposure and resolved technical bugs across live systems."
+      ],
+      "summary": "Developed web & mobile platforms (VVDx Live, VVDx Kudos) and REST API backend integrations."
+    },
+    {
+      "role": "Java Intern",
+      "company": "Ypsilon IT Solutions Pvt. Ltd.",
+      "companyShort": "Ypsilon IT Solutions",
+      "period": "Oct 2025 – Nov 2025",
+      "location": "Indore, India",
+      "bullets": [
+        "Built the Health Tracker backend with Spring Boot, Spring Security (JWT cookie auth + Google OAuth2) and JPA.",
+        "Designed the relational data model for meal, water, workout and walking logs (MySQL, later migrated to PostgreSQL)."
+      ],
+      "summary": "Built the Health Tracker backend with Spring Boot, Spring Security and JPA."
+    }
+  ],
+  "projects": [
+    {
+      "id": "vvdx",
+      "order": 1,
+      "title": "VVDx Web & Mobile Platforms",
+      "subtitle": "Cross-platform enterprise web & mobile application modules",
+      "period": "Jun 2026 – Aug 2026",
+      "tags": ["Next.js", "React Native", "Expo", "REST APIs", "TypeScript"],
+      "description": "Contributed to web and mobile application initiatives, including VVDx Live and VVDx Kudos platforms. Built and enhanced responsive web interfaces and cross-platform mobile modules.",
+      "summary": "Built responsive web interfaces & cross-platform mobile modules for VVDx Live & VVDx Kudos.",
+      "highlights": [
+        "Built responsive web interfaces and cross-platform mobile modules for VVDx Live and VVDx Kudos.",
+        "Integrated frontend components with the platforms' REST APIs.",
+        "Gained hands-on cross-platform mobile development exposure and resolved technical bugs across live systems."
+      ]
+    },
+    {
+      "id": "visual-hunt",
+      "order": 2,
+      "title": "VisualHunt",
+      "subtitle": "Photo-to-product search: identify a product from an image, then find real shopping listings",
+      "period": "Feb 2026 – Apr 2026",
+      "tags": ["Python", "FastAPI", "Gemini 2.0 Flash", "Groq (Llama 3.3)", "React 19", "TypeScript"],
+      "description": "Take a photo or upload an image of a product: Gemini 2.0 Flash identifies the product, brand, category and tags as validated JSON, then Serper's shopping search returns real listings, with Amazon, Flipkart and Myntra matches ranked first. A Groq-powered shopping assistant streams its replies over Server-Sent Events.",
+      "summary": "Photo-to-product search: Gemini identifies the product, Serper finds real listings, and Groq powers a streaming shopping assistant.",
+      "highlights": [
+        "FastAPI backend that sends the image to Gemini 2.0 Flash in JSON mode at low temperature, then validates the reply with Pydantic.",
+        "Retries Gemini service errors with backoff, returns 503 on quota errors instead of retrying, and rejects vague answers before searching.",
+        "Uses Serper's shopping search through async httpx to find real listings, so the results aren't invented by a model.",
+        "Groq Llama 3.3 70B chat streamed to the browser over SSE, with per-route rate limits (slowapi) to protect API quota.",
+        "React 19 frontend with camera capture or file upload and TanStack Query; a larger Lovable-built UI explores auth and a marketplace."
+      ],
+      "architecture": {
+        "backend": "FastAPI (Python), Pydantic, httpx, slowapi",
+        "frontend": "React 19, TanStack Router & Query, Tailwind",
+        "database": "None: stateless (Gemini → Serper per request)",
+        "apiEndpoints": ["POST /api/v1/hunt/image", "POST /api/v1/hunt/text", "POST /api/v1/chat/ai/stream", "GET /health"]
+      },
+      "githubUrl": "https://github.com/mahidhuwaviya/VisualSearchProject"
+    },
+    {
+      "id": "health-tracker",
+      "order": 3,
+      "title": "Health Tracker App",
+      "subtitle": "Spring Boot fitness tracker: meals, water, workouts and walking on one dashboard",
+      "period": "Oct 2025 – Nov 2025",
+      "tags": ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "React", "TypeScript"],
+      "description": "Log meals, water, workouts and walking, and see them on a dashboard with today, weekly, monthly and custom-range views. Built with Spring Boot 3 and Spring Security on the backend and React + TypeScript on the frontend.",
+      "summary": "Meal, water, workout and walking tracker with JWT cookie auth and Google OAuth2 login.",
+      "highlights": [
+        "Stateless JWT authentication stored in an HttpOnly, Secure cookie, checked by a custom filter in the Spring Security chain.",
+        "Google OAuth2 login kept stateless with a cookie-based authorization-request store; passwords hashed with BCrypt plus a server-side pepper.",
+        "Data endpoints take the user's identity from the authenticated principal, not from request parameters.",
+        "JPA data model (profile → daily logs → entries) with date-range queries; nutrients from USDA FoodData Central, exercise GIFs from ExerciseDB.",
+        "Dockerised backend on Render (PostgreSQL on Supabase); React + TanStack Query + Recharts frontend on Vercel."
+      ],
+      "architecture": {
+        "backend": "Spring Boot 3.4, Spring Security, JPA/Hibernate",
+        "frontend": "React 18, TypeScript, shadcn/ui, Recharts",
+        "database": "PostgreSQL (Supabase)",
+        "apiEndpoints": ["POST /api/auth/userVerification", "POST /api/meal/logMeal", "POST /api/workouts/logExercise", "POST /api/water/waterLog", "GET /api/dashboard/summary/today"]
+      },
+      "githubUrl": "https://github.com/mahidhuwaviya/HealthTrackerApp-Backend.git",
+      "liveUrl": "https://health-tracker-app-frontend.vercel.app/"
+    },
+    {
+      "id": "realtime-chat",
+      "order": 4,
+      "title": "Real-time Chat Application",
+      "subtitle": "One-to-one instant messaging with Socket.io",
+      "period": "Sep 2024 – Oct 2024",
+      "tags": ["React", "Node.js", "Express", "Socket.io", "MongoDB", "bcrypt"],
+      "description": "A one-to-one messaging app. Messages are saved to MongoDB first and then pushed to the recipient over Socket.io, so they aren't lost if the recipient is offline.",
+      "summary": "One-to-one messaging: saved to MongoDB, then delivered live over Socket.io.",
+      "highlights": [
+        "Live delivery over Socket.io, routing each message to the recipient's socket through an in-memory map of online users.",
+        "Messages saved to MongoDB through a REST API before they're emitted, and the conversation history reloads when a chat opens.",
+        "Passwords hashed with bcrypt; Mongoose models for users and messages, with timestamps."
+      ],
+      "architecture": {
+        "backend": "Node.js, Express & Socket.io",
+        "frontend": "React, styled-components",
+        "database": "MongoDB with Mongoose",
+        "apiEndpoints": ["POST /api/auth/register", "POST /api/auth/login", "POST /api/messages/addMessage", "POST /api/messages/getMessage"]
+      },
+      "githubUrl": "https://github.com/mahidhuwaviya/Project2-ChaptApp.git"
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Computer Applications (BCA)",
+      "school": "Amity University Online",
+      "period": "Jul 2023 – Jul 2026",
+      "location": "Noida, India",
+      "grade": "Cumulative GPA: 8.40 / 10.0 (84.00%)"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Generative AI Award",
+      "issuer": "Google Cloud Hackathon",
+      "date": "Jan 2026",
+      "description": "Recognized for innovative AI prototype applications in legal documentation analysis."
+    },
+    {
+      "title": "J2EE Certification",
+      "issuer": "Universal Informatics",
+      "date": "Oct-Nov 2025",
+      "description": "Award of achievement for proficiency in Java Enterprise Edition."
+    },
+    {
+      "title": "C/C++ Certification",
+      "issuer": "Universal Informatics",
+      "date": "Jan-Apr 2025",
+      "description": "Award of achievement for completing structured programming training."
+    }
+  ]
+}

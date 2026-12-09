@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { Send, CheckCircle, Mail, User, MessageSquare, MapPin } from "lucide-react";
+import { profile } from "@/data/profile";
+
+const { contact } = profile;
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -18,7 +21,7 @@ export default function ContactForm() {
     const subject = formData.subject || `Portfolio enquiry from ${formData.name}`;
     const body = `${formData.message}\n\n— ${formData.name} (${formData.email})`;
     window.location.href =
-      `mailto:mahi.dhuwaviya.04@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setStatus("success");
   };
 
@@ -33,10 +36,10 @@ export default function ContactForm() {
         </div>
         <div className="flex flex-wrap gap-4 text-xs font-mono text-[#87C9C1]/80">
           <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
-            <Mail className="w-3.5 h-3.5 text-[#87C9C1]" /> mahi.dhuwaviya.04@gmail.com
+            <Mail className="w-3.5 h-3.5 text-[#87C9C1]" /> {contact.email}
           </span>
           <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
-            <MapPin className="w-3.5 h-3.5 text-[#87C9C1]" /> Indore, India
+            <MapPin className="w-3.5 h-3.5 text-[#87C9C1]" /> {contact.location}
           </span>
         </div>
       </div>
@@ -47,7 +50,7 @@ export default function ContactForm() {
           <h3 className="text-xl font-bold text-white">Opening your email app…</h3>
           <p className="text-sm text-[#87C9C1]/80">
             Your message is pre-filled. Press send in your email app to deliver it. If nothing opened, email{" "}
-            <a href="mailto:mahi.dhuwaviya.04@gmail.com" className="underline text-white">mahi.dhuwaviya.04@gmail.com</a> directly.
+            <a href={`mailto:${contact.email}`} className="underline text-white">{contact.email}</a> directly.
           </p>
           <button
             onClick={() => setStatus("idle")}
@@ -109,7 +112,7 @@ export default function ContactForm() {
               rows={4}
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              placeholder="Hi Mahi, I'd like to discuss an opportunity..."
+              placeholder={`Hi ${profile.name.split(" ")[0]}, I'd like to discuss an opportunity...`}
               className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-[#87C9C1]/30 text-sm focus:outline-none focus:border-[#87C9C1] transition-all resize-none"
             />
           </div>

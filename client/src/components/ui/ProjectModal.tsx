@@ -1,24 +1,6 @@
 import { X, ExternalLink, Github, Layers, Server, CheckCircle2 } from "lucide-react";
 import ProjectGraphic from "@/components/ui/ProjectGraphic";
-
-export interface ProjectDetail {
-  id: string;
-  title: string;
-  subtitle: string;
-  period: string;
-  image: string;
-  tags: string[];
-  description: string;
-  highlights: string[];
-  architecture?: {
-    backend?: string;
-    frontend?: string;
-    database?: string;
-    apiEndpoints?: string[];
-  };
-  githubUrl?: string;
-  liveUrl?: string;
-}
+import type { ProjectDetail } from "@/data/profile";
 
 interface ProjectModalProps {
   project: ProjectDetail | null;
@@ -55,7 +37,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div className="flex flex-col md:flex-row gap-5 md:gap-6 items-stretch border-b border-white/10 pb-6">
             {/* Customized Graphic Left Side */}
             <div className="w-full md:w-5/12 h-44 sm:h-52 shrink-0 relative rounded-2xl overflow-hidden shadow-lg border border-[#87C9C1]/10">
-              <ProjectGraphic projectId={project.id} title={project.title} />
+              <ProjectGraphic project={project} />
             </div>
 
             {/* Title, Badges & Action Links Right Side */}
@@ -112,6 +94,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
 
           {/* Key Achievements */}
+          {project.highlights.length > 0 && (
           <div>
             <h3 className="text-lg font-bold text-[#87C9C1] mb-3 font-mono">Key Accomplishments</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -123,6 +106,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               ))}
             </div>
           </div>
+          )}
 
           {/* Technical Architecture Breakdown */}
           {project.architecture && (
