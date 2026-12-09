@@ -238,7 +238,7 @@ export default function Home() {
                 <div className="w-full md:w-7/12 flex flex-col justify-between space-y-3 py-1">
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <p className="text-brand/50 text-xs nav-item uppercase tracking-widest">
+                      <p className="text-sun/70 text-xs nav-item uppercase tracking-widest">
                         {project.period}
                       </p>
                       <span className="text-[10px] font-mono text-brand bg-brand/10 px-2.5 py-0.5 rounded-full border border-brand/20">
@@ -256,7 +256,7 @@ export default function Home() {
 
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {project.tags.map((tag) => (
-                      <span key={tag} className="px-2.5 py-1 bg-chip/20 text-brand rounded-full text-[11px] font-mono border border-brand/10">
+                      <span key={tag} className="px-2.5 py-1 bg-chip/20 text-sun rounded-full text-[11px] font-mono border border-brand/10">
                         {tag}
                       </span>
                     ))}
@@ -365,7 +365,7 @@ export default function Home() {
               <div key={cert.title} className="p-6 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md space-y-2 hover:border-brand/30 transition-all">
                 <Award className="w-8 h-8 text-brand" />
                 <h3 className="text-base font-bold text-white">{cert.title}</h3>
-                <p className="text-xs font-mono text-brand/60">{cert.issuer} • {cert.date}</p>
+                <p className="text-xs font-mono text-sun/70">{cert.issuer} • {cert.date}</p>
                 <p className="text-xs text-brand/80 leading-relaxed">
                   {cert.description}
                 </p>

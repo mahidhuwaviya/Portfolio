@@ -7,23 +7,25 @@
 
 /* ─── SITE PALETTE: change colors here only ─────────────────────────────────
    Values are "R G B" (0–255, no commas) so Tailwind can add opacity, e.g. text-brand/60.
-   Used as Tailwind colors brand / page / panel / chip, and by the canvas effects (lib/theme.ts).
+   Used as Tailwind colors brand / page / panel / chip / sun, and by the canvas effects (lib/theme.ts).
    Not covered (static files, edit by hand if the palette changes):
    client/index.html theme-color, client/public/manifest.json, client/public/rat-cursor.svg. */
 :root {
-  --c-brand: 135 201 193;  /* #87C9C1 teal: text, borders, buttons, glow */
-  --c-page:  15 13 13;     /* #0F0D0D near-black page background */
-  --c-panel: 28 51 66;     /* #1C3342 deep blue: card borders, header bars */
-  --c-chip:  66 66 28;     /* #42421C olive: tag chip backgrounds */
+  --c-brand: 150 238 205;  /* #96EECD mint aqua: text, borders, buttons, glow */
+  --c-page:  6 38 46;      /* #06262E deep sea teal page background */
+  --c-panel: 18 84 92;     /* #12545C jade teal: card borders, header bars */
+  --c-chip:  92 112 22;    /* #5C7016 chartreuse: tag chip backgrounds */
+  --c-sun:   242 211 58;   /* #F2D33A golden yellow: small accents (tag text, dates, cursor trail) */
 }
 
 /* ─── LOCAL PREVIEW ONLY: alternative palettes ───────────────────────────────
    Switched with the dev-only picker (bottom-left on `npm run dev`). The live site
-   always uses :root above. To adopt one, copy its four values into :root. */
-[data-theme="teal-refined"] { --c-brand: 135 201 193; --c-page: 11 13 15; --c-panel: 24 48 60; --c-chip: 26 66 62; }
-[data-theme="amber"]        { --c-brand: 245 185 95;  --c-page: 14 12 10; --c-panel: 58 42 22; --c-chip: 72 52 24; }
-[data-theme="violet"]       { --c-brand: 183 166 255; --c-page: 13 12 20; --c-panel: 38 32 72; --c-chip: 56 38 86; }
-[data-theme="mint"]         { --c-brand: 120 230 165; --c-page: 9 13 11;  --c-panel: 20 50 38; --c-chip: 34 62 34; }
+   always uses :root above. To adopt one, copy its values into :root. (--c-sun = brand here so they look as they did.) */
+[data-theme="teal-refined"] { --c-brand: 135 201 193; --c-page: 11 13 15; --c-panel: 24 48 60; --c-chip: 26 66 62; --c-sun: 135 201 193; }
+[data-theme="teal"]         { --c-brand: 135 201 193; --c-page: 15 13 13; --c-panel: 28 51 66; --c-chip: 66 66 28; --c-sun: 135 201 193; } /* original */
+[data-theme="violet"]       { --c-brand: 183 166 255; --c-page: 13 12 20; --c-panel: 38 32 72; --c-chip: 56 38 86; --c-sun: 183 166 255; }
+[data-theme="amber"]       { --c-brand: 245 185 95;  --c-page: 14 12 10; --c-panel: 58 42 22; --c-chip: 72 52 24; --c-sun: 245 185 95; }
+[data-theme="mint"]         { --c-brand: 120 230 165; --c-page: 9 13 11;  --c-panel: 20 50 38; --c-chip: 34 62 34; --c-sun: 120 230 165; }
 
 :root {
   --background: 0 0% 4%;

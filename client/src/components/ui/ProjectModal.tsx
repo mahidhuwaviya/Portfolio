@@ -43,14 +43,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Title, Badges & Action Links Right Side */}
             <div className="w-full md:w-7/12 flex flex-col justify-between space-y-3">
               <div>
-                <span className="text-[10px] font-mono text-brand/60 tracking-widest uppercase block mb-1">{project.period}</span>
+                <span className="text-[10px] font-mono text-sun/70 tracking-widest uppercase block mb-1">{project.period}</span>
                 <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-1.5">{project.title}</h2>
                 <p className="text-xs sm:text-sm text-brand/80 leading-relaxed mb-3">{project.subtitle}</p>
 
                 {/* Tags */}
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {project.tags.map((tag) => (
-                    <span key={tag} className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-chip/30 text-brand border border-brand/20">
+                    <span key={tag} className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-chip/30 text-sun border border-sun/20">
                       {tag}
                     </span>
                   ))}

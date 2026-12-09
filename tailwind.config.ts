@@ -16,6 +16,7 @@ export default {
         page: "rgb(var(--c-page) / <alpha-value>)",
         panel: "rgb(var(--c-panel) / <alpha-value>)",
         chip: "rgb(var(--c-chip) / <alpha-value>)",
+        sun: "rgb(var(--c-sun) / <alpha-value>)",
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {

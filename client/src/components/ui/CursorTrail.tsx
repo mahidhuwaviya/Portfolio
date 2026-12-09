@@ -7,7 +7,7 @@ export default function CursorTrail() {
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas) return;
-        const particleColor = themeColor("brand");
+        const particleColor = themeColor("sun");
 
         const ctx = canvas.getContext('2d');
         if (!ctx) return;

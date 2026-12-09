@@ -1,6 +1,6 @@
 // Dev-only palette picker for trying colors locally. main.tsx only loads it under `npm run dev`,
 // so it is never part of the deployed site.
-const THEMES = ["current", "teal-refined", "amber", "violet", "mint"] as const;
+const THEMES = ["current", "teal", "teal-refined", "violet", "amber", "mint"] as const;
 const KEY = "dev-theme-preview";
 
 export function applyStoredTheme() {
