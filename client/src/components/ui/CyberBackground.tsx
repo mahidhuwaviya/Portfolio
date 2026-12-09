@@ -30,18 +30,6 @@ export default function CyberBackground() {
             });
         }
 
-        // --- CODE RAIN ---
-        // On mobile, use every 2nd column to reduce render calls
-        const fontSize = 14;
-        const columnStep = isMobile ? 2 : 1;
-        const columns = Math.ceil(width / (fontSize * columnStep));
-        // drops[i] stores the current y-coordinate (row index) for column i
-        const drops: number[] = [];
-        for (let i = 0; i < columns; i++) {
-            drops[i] = Math.random() * -100; // Start at random negative offsets
-        }
-        const chars = "XYZ010101<>[]{}"; // Cyber characters
-
         let resizeTimeout: NodeJS.Timeout;
 
         const handleResize = () => {
@@ -50,7 +38,6 @@ export default function CyberBackground() {
             height = window.innerHeight;
             canvas.width = width;
             canvas.height = height;
-            // Re-init drops if width changes significantly or just extend
         };
 
         const handleMouseMove = (e: MouseEvent) => {
@@ -67,7 +54,6 @@ export default function CyberBackground() {
             pageClear: themeColor("page", 0),
             glow: themeColor("brand", 0.06),
             stars: themeColor("brand", 0.4),
-            rain: themeColor("brand", 0.05),
         };
 
         const render = () => {
@@ -98,28 +84,6 @@ export default function CyberBackground() {
                 // Move stars (Parallax / Drift)
                 star.y -= star.speed;
                 if (star.y < 0) star.y = height;
-            }
-
-            // --- 3. CODE RAIN ---
-            ctx.fillStyle = colors.rain; // Very low opacity (5-10%)
-            ctx.font = `${fontSize}px monospace`;
-
-            for (let i = 0; i < drops.length; i++) {
-                // Random character
-                const text = chars[Math.floor(Math.random() * chars.length)];
-                const x = i * fontSize * columnStep;
-                const y = drops[i] * fontSize;
-
-                ctx.fillText(text, x, y);
-
-                // Reset drop to top randomly after it has crossed screen
-                // with a randomness factor to scatter the drops
-                if (y > height && Math.random() > 0.985) {
-                    drops[i] = 0;
-                }
-
-                // Move drop down
-                drops[i] += 0.5; // Slow speed
             }
 
             requestAnimationFrame(render);
