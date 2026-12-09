@@ -82,7 +82,7 @@ export default function Home() {
     : allSkills.filter(s => s.category === techCategory);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#0F0D0D] relative font-sans">
+    <div className="flex h-screen overflow-hidden bg-page relative font-sans">
       <CyberBackground />
       <div className="fixed top-0 left-0 w-full md:w-[70%] h-full z-[100] pointer-events-none mix-blend-screen hidden md:block">
         <CursorTrail />
@@ -98,7 +98,7 @@ export default function Home() {
         <div className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-xl flex flex-col items-center justify-center p-8 md:hidden mobile-menu-overlay">
           <button
             onClick={() => setIsMobileMenuOpen(false)}
-            className="absolute top-6 right-6 p-3 bg-white/5 rounded-full border border-white/10 text-[#87C9C1] active:scale-95 transition-all min-h-[48px] min-w-[48px] flex items-center justify-center"
+            className="absolute top-6 right-6 p-3 bg-white/5 rounded-full border border-white/10 text-brand active:scale-95 transition-all min-h-[48px] min-w-[48px] flex items-center justify-center"
             aria-label="Close menu"
           >
             <X className="w-6 h-6" />
@@ -112,8 +112,8 @@ export default function Home() {
                 className={cn(
                   "text-xl font-bold nav-item transition-all duration-300 py-2.5 rounded-xl min-h-[48px] mobile-nav-item",
                   activeSection === section.label
-                    ? "text-white drop-shadow-[0_0_15px_rgba(135,201,193,1)] scale-105 bg-white/5"
-                    : "text-[#87C9C1]/50 hover:text-[#87C9C1]"
+                    ? "text-white drop-shadow-[0_0_15px_rgb(var(--c-brand)/1)] scale-105 bg-white/5"
+                    : "text-brand/50 hover:text-brand"
                 )}
                 style={{ animationDelay: `${i * 0.05}s` }}
               >
@@ -125,7 +125,7 @@ export default function Home() {
                 setIsMobileMenuOpen(false);
                 setIsResumeOpen(true);
               }}
-              className="mt-2 py-3 px-6 rounded-xl bg-[#87C9C1] text-[#0F0D0D] font-bold text-sm font-mono flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(135,201,193,0.3)]"
+              className="mt-2 py-3 px-6 rounded-xl bg-brand text-page font-bold text-sm font-mono flex items-center justify-center gap-2 shadow-[0_0_15px_rgb(var(--c-brand)/0.3)]"
             >
               <FileText className="w-4 h-4" /> View Resume
             </button>
@@ -133,26 +133,26 @@ export default function Home() {
 
           <div className="flex items-center gap-6 mt-8">
             <a href={`mailto:${contact.email}`} className="p-3 bg-white/5 rounded-full border border-white/10 min-h-[48px] min-w-[48px] flex items-center justify-center" aria-label="Email">
-              <Mail className="w-5 h-5 text-[#87C9C1]/70" />
+              <Mail className="w-5 h-5 text-brand/70" />
             </a>
             <a href={contact.linkedin.url} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 rounded-full border border-white/10 min-h-[48px] min-w-[48px] flex items-center justify-center" aria-label="LinkedIn">
-              <Linkedin className="w-5 h-5 text-[#87C9C1]/70" />
+              <Linkedin className="w-5 h-5 text-brand/70" />
             </a>
             <a href={contact.github.url} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 rounded-full border border-white/10 min-h-[48px] min-w-[48px] flex items-center justify-center" aria-label="GitHub">
-              <Github className="w-5 h-5 text-[#87C9C1]/70" />
+              <Github className="w-5 h-5 text-brand/70" />
             </a>
           </div>
         </div>
       )}
 
       {/* ── FIXED MOBILE TOP BAR (PeekingCat kept untouched!) ────────────────── */}
-      <header className="fixed top-0 left-0 right-0 z-50 md:hidden flex items-center gap-3 px-5 py-3 bg-[#0F0D0D]/80 backdrop-blur-md border-b border-white/5">
+      <header className="fixed top-0 left-0 right-0 z-50 md:hidden flex items-center gap-3 px-5 py-3 bg-page/80 backdrop-blur-md border-b border-white/5">
         <div className="w-10 h-10 relative flex-shrink-0">
           <PeekingCat speechBubblePosition="right" />
         </div>
         <div>
-          <p className="text-[#87C9C1]/40 text-[10px] nav-item uppercase tracking-widest leading-none">Portfolio</p>
-          <p className="text-[#87C9C1]/80 text-sm font-semibold leading-tight">{profile.name}</p>
+          <p className="text-brand/40 text-[10px] nav-item uppercase tracking-widest leading-none">Portfolio</p>
+          <p className="text-brand/80 text-sm font-semibold leading-tight">{profile.name}</p>
         </div>
       </header>
 
@@ -163,30 +163,30 @@ export default function Home() {
       >
         {/* ── ABOUT SECTION ───────────────────────────────────────────────── */}
         <section id="about" className="flex flex-col justify-center min-h-screen md:min-h-[60vh] relative z-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-[#87C9C1] w-fit mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-brand w-fit mb-4">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" /> {profile.availability}
           </div>
 
-          <h1 className="text-[2.2rem] md:text-[4rem] font-bold mb-3 md:mb-4 text-[#87C9C1] leading-tight">
+          <h1 className="text-[2.2rem] md:text-[4rem] font-bold mb-3 md:mb-4 text-brand leading-tight">
             {profile.name}
           </h1>
-          <h2 className="text-lg md:text-2xl text-[#87C9C1] font-medium mb-5 md:mb-6">
+          <h2 className="text-lg md:text-2xl text-brand font-medium mb-5 md:mb-6">
             {profile.headline}
           </h2>
-          <p className="text-base md:text-lg text-[#87C9C1]/80 leading-relaxed max-w-2xl mb-8">
+          <p className="text-base md:text-lg text-brand/80 leading-relaxed max-w-2xl mb-8">
             {profile.about.hero}
           </p>
 
-          <div className="flex flex-wrap gap-4 text-xs font-mono text-[#87C9C1]/70 mb-8">
-            <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-[#87C9C1]" /> {contact.location}</span>
-            <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-[#87C9C1]" /> {contact.email}</span>
+          <div className="flex flex-wrap gap-4 text-xs font-mono text-brand/70 mb-8">
+            <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-brand" /> {contact.location}</span>
+            <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-brand" /> {contact.email}</span>
           </div>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row flex-wrap gap-4">
             <button
               onClick={() => scrollToSection('projects', 'Projects')}
-              className="w-full sm:w-auto min-h-[52px] px-8 py-4 bg-[#87C9C1] text-[#0F0D0D] font-bold rounded-xl shadow-[0_0_20px_rgba(135,201,193,0.4)] relative overflow-hidden group touch-manipulation active:scale-[0.97] transition-all font-mono text-sm"
+              className="w-full sm:w-auto min-h-[52px] px-8 py-4 bg-brand text-page font-bold rounded-xl shadow-[0_0_20px_rgb(var(--c-brand)/0.4)] relative overflow-hidden group touch-manipulation active:scale-[0.97] transition-all font-mono text-sm"
             >
               <span className="absolute inset-0 animate-shimmer-sweep bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <span className="relative z-10">View Projects</span>
@@ -194,14 +194,14 @@ export default function Home() {
 
             <button
               onClick={() => setIsResumeOpen(true)}
-              className="w-full sm:w-auto min-h-[52px] px-8 py-4 border border-[#87C9C1]/40 text-[#87C9C1] font-bold rounded-xl hover:bg-[#87C9C1]/10 active:bg-[#87C9C1]/10 transition-all flex items-center justify-center gap-2 font-mono text-sm"
+              className="w-full sm:w-auto min-h-[52px] px-8 py-4 border border-brand/40 text-brand font-bold rounded-xl hover:bg-brand/10 active:bg-brand/10 transition-all flex items-center justify-center gap-2 font-mono text-sm"
             >
               <FileText className="w-4 h-4" /> View CV
             </button>
 
             <button
               onClick={() => scrollToSection('contact', 'Contact')}
-              className="w-full sm:w-auto min-h-[52px] px-8 py-4 border border-[#1C3342] text-[#87C9C1]/80 font-medium rounded-xl hover:bg-white/5 transition-all flex items-center justify-center font-mono text-sm"
+              className="w-full sm:w-auto min-h-[52px] px-8 py-4 border border-panel text-brand/80 font-medium rounded-xl hover:bg-white/5 transition-all flex items-center justify-center font-mono text-sm"
             >
               Get in Touch
             </button>
@@ -212,8 +212,8 @@ export default function Home() {
         <section id="projects" className="min-h-[80vh]">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h2 className="text-[2rem] md:text-[4rem] font-bold text-[#87C9C1]">Projects</h2>
-              <p className="text-xs md:text-sm font-mono text-[#87C9C1]/60">Tap a project card for its architecture and endpoints</p>
+              <h2 className="text-[2rem] md:text-[4rem] font-bold text-brand">Projects</h2>
+              <p className="text-xs md:text-sm font-mono text-brand/60">Tap a project card for its architecture and endpoints</p>
             </div>
           </div>
 
@@ -222,13 +222,13 @@ export default function Home() {
               <div 
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
-                className="p-4 md:p-6 rounded-3xl border border-[#1C3342] bg-[#0F0D0D] mobile-card-press hover:border-[#87C9C1]/40 hover:shadow-[0_0_35px_rgba(135,201,193,0.15)] transition-all duration-500 cursor-pointer group flex flex-col md:flex-row gap-5 md:gap-6 items-stretch"
+                className="p-4 md:p-6 rounded-3xl border border-panel bg-page mobile-card-press hover:border-brand/40 hover:shadow-[0_0_35px_rgb(var(--c-brand)/0.15)] transition-all duration-500 cursor-pointer group flex flex-col md:flex-row gap-5 md:gap-6 items-stretch"
               >
                 {/* Customized Project Graphic Left Side on Desktop */}
                 <div className="w-full md:w-5/12 h-44 md:h-auto min-h-[190px] shrink-0 relative">
                   <ProjectGraphic project={project} />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 flex items-center justify-center rounded-2xl">
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-black/80 text-[#87C9C1] text-[11px] font-mono px-3 py-1.5 rounded-full border border-[#87C9C1]/40 backdrop-blur-md">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-black/80 text-brand text-[11px] font-mono px-3 py-1.5 rounded-full border border-brand/40 backdrop-blur-md">
                       View Architecture ↗
                     </span>
                   </div>
@@ -238,25 +238,25 @@ export default function Home() {
                 <div className="w-full md:w-7/12 flex flex-col justify-between space-y-3 py-1">
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <p className="text-[#87C9C1]/50 text-xs nav-item uppercase tracking-widest">
+                      <p className="text-brand/50 text-xs nav-item uppercase tracking-widest">
                         {project.period}
                       </p>
-                      <span className="text-[10px] font-mono text-[#87C9C1] bg-[#87C9C1]/10 px-2.5 py-0.5 rounded-full border border-[#87C9C1]/20">
+                      <span className="text-[10px] font-mono text-brand bg-brand/10 px-2.5 py-0.5 rounded-full border border-brand/20">
                         Deep-Dive ↗
                       </span>
                     </div>
 
-                    <h3 className="text-lg md:text-2xl font-bold mb-1.5 text-[#87C9C1] group-hover:text-white transition-colors">
+                    <h3 className="text-lg md:text-2xl font-bold mb-1.5 text-brand group-hover:text-white transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-[#87C9C1]/70 text-xs md:text-sm line-clamp-3 leading-relaxed">
+                    <p className="text-brand/70 text-xs md:text-sm line-clamp-3 leading-relaxed">
                       {project.description}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {project.tags.map((tag) => (
-                      <span key={tag} className="px-2.5 py-1 bg-[#42421C]/20 text-[#87C9C1] rounded-full text-[11px] font-mono border border-[#87C9C1]/10">
+                      <span key={tag} className="px-2.5 py-1 bg-chip/20 text-brand rounded-full text-[11px] font-mono border border-brand/10">
                         {tag}
                       </span>
                     ))}
@@ -270,7 +270,7 @@ export default function Home() {
         {/* ── TECH STACK & CODE SHOWCASE SECTION ──────────────────────────── */}
         <section id="tech-stack" className="min-h-[60vh] space-y-12">
           <div>
-            <h2 className="text-[2rem] md:text-[4rem] font-bold mb-6 text-[#87C9C1]">Tech Stack</h2>
+            <h2 className="text-[2rem] md:text-[4rem] font-bold mb-6 text-brand">Tech Stack</h2>
             
             {/* Category Filter Tabs */}
             <div className="flex flex-wrap gap-2 mb-8">
@@ -280,8 +280,8 @@ export default function Home() {
                   onClick={() => setTechCategory(cat)}
                   className={`px-4 py-2 rounded-xl text-xs font-mono transition-all border ${
                     techCategory === cat
-                      ? "bg-[#87C9C1] text-[#0F0D0D] font-bold border-[#87C9C1]"
-                      : "bg-black/40 text-[#87C9C1]/60 border-white/5 hover:text-[#87C9C1]"
+                      ? "bg-brand text-page font-bold border-brand"
+                      : "bg-black/40 text-brand/60 border-white/5 hover:text-brand"
                   }`}
                 >
                   {cat}
@@ -294,12 +294,12 @@ export default function Home() {
               {filteredSkills.map((tech) => (
                 <div 
                   key={tech.name} 
-                  className="p-4 rounded-2xl border border-white/5 bg-black/40 backdrop-blur-md flex flex-col items-center justify-center text-center hover:border-[#87C9C1]/40 transition-all group"
+                  className="p-4 rounded-2xl border border-white/5 bg-black/40 backdrop-blur-md flex flex-col items-center justify-center text-center hover:border-brand/40 transition-all group"
                 >
-                  <span className="font-bold text-[#87C9C1]/80 group-hover:text-[#87C9C1] text-xs md:text-sm font-mono">
+                  <span className="font-bold text-brand/80 group-hover:text-brand text-xs md:text-sm font-mono">
                     {tech.name}
                   </span>
-                  <span className="text-[10px] text-[#87C9C1]/40 font-mono mt-1 uppercase tracking-wider">
+                  <span className="text-[10px] text-brand/40 font-mono mt-1 uppercase tracking-wider">
                     {tech.category}
                   </span>
                 </div>
@@ -310,25 +310,25 @@ export default function Home() {
 
         {/* ── EXPERIENCE SECTION ──────────────────────────────────────────── */}
         <section id="experience" className="min-h-[60vh]">
-          <h2 className="text-[2rem] md:text-[4rem] font-bold mb-8 md:mb-12 text-[#87C9C1]">Experience</h2>
+          <h2 className="text-[2rem] md:text-[4rem] font-bold mb-8 md:mb-12 text-brand">Experience</h2>
           <div className="space-y-10 md:space-y-14">
             {profile.experience.map((job, i) => (
               <div
                 key={job.company + job.period}
                 className={cn(
-                  "group relative pl-6 md:pl-8 border-l-2 hover:border-[#87C9C1] transition-all duration-500",
-                  ["border-[#87C9C1]/40", "border-[#87C9C1]/30"][i] ?? "border-[#87C9C1]/20"
+                  "group relative pl-6 md:pl-8 border-l-2 hover:border-brand transition-all duration-500",
+                  ["border-brand/40", "border-brand/30"][i] ?? "border-brand/20"
                 )}
               >
                 <div
                   className={cn(
-                    "absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-[#0F0D0D] border-2 group-hover:bg-[#87C9C1] transition-all",
-                    ["border-[#87C9C1]", "border-[#87C9C1]/50"][i] ?? "border-[#87C9C1]/30"
+                    "absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-page border-2 group-hover:bg-brand transition-all",
+                    ["border-brand", "border-brand/50"][i] ?? "border-brand/30"
                   )}
                 />
                 <h3 className="text-xl md:text-2xl font-bold text-white mb-1">{job.role}</h3>
-                <p className="text-[#87C9C1] font-mono text-xs md:text-sm mb-2">{job.company} • {job.period} • {job.location}</p>
-                <ul className="text-[#87C9C1]/80 leading-relaxed text-sm md:text-base space-y-2 list-disc pl-4">
+                <p className="text-brand font-mono text-xs md:text-sm mb-2">{job.company} • {job.period} • {job.location}</p>
+                <ul className="text-brand/80 leading-relaxed text-sm md:text-base space-y-2 list-disc pl-4">
                   {job.bullets.map((b) => <li key={b}>{b}</li>)}
                 </ul>
               </div>
@@ -338,17 +338,17 @@ export default function Home() {
 
         {/* ── EDUCATION SECTION ───────────────────────────────────────────── */}
         <section id="education" className="min-h-[40vh]">
-          <h2 className="text-[2rem] md:text-[4rem] font-bold mb-8 text-[#87C9C1]">Education</h2>
+          <h2 className="text-[2rem] md:text-[4rem] font-bold mb-8 text-brand">Education</h2>
           <div className="space-y-4">
             {profile.education.map((edu) => (
-              <div key={edu.degree + edu.school} className="group p-6 md:p-8 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md hover:border-[#87C9C1]/30 transition-all">
+              <div key={edu.degree + edu.school} className="group p-6 md:p-8 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md hover:border-brand/30 transition-all">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
                   <h3 className="text-xl md:text-2xl font-bold text-white">{edu.degree}</h3>
-                  <span className="text-[#87C9C1] font-mono text-xs md:text-sm">{edu.period} • {edu.location}</span>
+                  <span className="text-brand font-mono text-xs md:text-sm">{edu.period} • {edu.location}</span>
                 </div>
-                <p className="text-[#87C9C1]/80 font-mono text-sm mb-3">{edu.school}</p>
+                <p className="text-brand/80 font-mono text-sm mb-3">{edu.school}</p>
                 {edu.grade && (
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#87C9C1]/10 text-[#87C9C1] text-xs font-mono border border-[#87C9C1]/20">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-xs font-mono border border-brand/20">
                     Graduated with {edu.grade}
                   </div>
                 )}
@@ -359,14 +359,14 @@ export default function Home() {
 
         {/* ── CERTIFICATIONS & AWARDS SECTION ─────────────────────────────── */}
         <section id="certifications" className="min-h-[40vh]">
-          <h2 className="text-[2rem] md:text-[4rem] font-bold mb-8 text-[#87C9C1]">Certifications & Honors</h2>
+          <h2 className="text-[2rem] md:text-[4rem] font-bold mb-8 text-brand">Certifications & Honors</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {profile.certifications.map((cert) => (
-              <div key={cert.title} className="p-6 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md space-y-2 hover:border-[#87C9C1]/30 transition-all">
-                <Award className="w-8 h-8 text-[#87C9C1]" />
+              <div key={cert.title} className="p-6 rounded-3xl border border-white/5 bg-black/40 backdrop-blur-md space-y-2 hover:border-brand/30 transition-all">
+                <Award className="w-8 h-8 text-brand" />
                 <h3 className="text-base font-bold text-white">{cert.title}</h3>
-                <p className="text-xs font-mono text-[#87C9C1]/60">{cert.issuer} • {cert.date}</p>
-                <p className="text-xs text-[#87C9C1]/80 leading-relaxed">
+                <p className="text-xs font-mono text-brand/60">{cert.issuer} • {cert.date}</p>
+                <p className="text-xs text-brand/80 leading-relaxed">
                   {cert.description}
                 </p>
               </div>
@@ -382,24 +382,24 @@ export default function Home() {
       {/* ── BOTTOM NAVIGATION BAR — Mobile Only ─────────────────── */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-between px-5 py-3 md:hidden mobile-bottom-nav">
         <div className="flex items-center gap-1">
-          <a href={`mailto:${contact.email}`} className="p-3 text-[#87C9C1]/60 hover:text-[#87C9C1]" aria-label="Email">
+          <a href={`mailto:${contact.email}`} className="p-3 text-brand/60 hover:text-brand" aria-label="Email">
             <Mail className="w-5 h-5" />
           </a>
-          <a href={contact.linkedin.url} target="_blank" rel="noopener noreferrer" className="p-3 text-[#87C9C1]/60 hover:text-[#87C9C1]" aria-label="LinkedIn">
+          <a href={contact.linkedin.url} target="_blank" rel="noopener noreferrer" className="p-3 text-brand/60 hover:text-brand" aria-label="LinkedIn">
             <Linkedin className="w-5 h-5" />
           </a>
-          <a href={contact.github.url} target="_blank" rel="noopener noreferrer" className="p-3 text-[#87C9C1]/60 hover:text-[#87C9C1]" aria-label="GitHub">
+          <a href={contact.github.url} target="_blank" rel="noopener noreferrer" className="p-3 text-brand/60 hover:text-brand" aria-label="GitHub">
             <Github className="w-5 h-5" />
           </a>
         </div>
 
-        <span className="text-[#87C9C1]/40 text-xs nav-item uppercase tracking-widest select-none">
+        <span className="text-brand/40 text-xs nav-item uppercase tracking-widest select-none">
           {activeSection}
         </span>
 
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="p-3 bg-[#87C9C1]/10 backdrop-blur-md rounded-full border border-[#87C9C1]/20 text-[#87C9C1] min-h-[48px] min-w-[48px] flex items-center justify-center active:scale-95 transition-all shadow-[0_0_15px_rgba(135,201,193,0.15)]"
+          className="p-3 bg-brand/10 backdrop-blur-md rounded-full border border-brand/20 text-brand min-h-[48px] min-w-[48px] flex items-center justify-center active:scale-95 transition-all shadow-[0_0_15px_rgb(var(--c-brand)/0.15)]"
           aria-label="Open navigation menu"
         >
           {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -408,7 +408,7 @@ export default function Home() {
 
       {/* ── RIGHT SIDEBAR (Desktop Only) ─────────────────────────────────── */}
       <aside className="hidden md:flex w-[30%] flex-col bg-black/20 backdrop-blur-md p-10 justify-between items-center relative z-20">
-        <div className="absolute left-0 top-1/4 bottom-1/4 w-[1px] bg-gradient-to-b from-transparent via-[#87C9C1]/50 to-transparent" />
+        <div className="absolute left-0 top-1/4 bottom-1/4 w-[1px] bg-gradient-to-b from-transparent via-brand/50 to-transparent" />
 
         {/* Top Header with PeekingCat (Untouched!) */}
         <div className="w-full flex flex-col items-center gap-2 pt-4 relative text-center">
@@ -416,7 +416,7 @@ export default function Home() {
             <PeekingCat />
           </div>
           <h2 className="text-white font-bold text-lg mt-2">{profile.name}</h2>
-          <p className="text-xs font-mono text-[#87C9C1]/60">{profile.shortTitle}</p>
+          <p className="text-xs font-mono text-brand/60">{profile.shortTitle}</p>
         </div>
 
         {/* Desktop Navigation Links */}
@@ -429,8 +429,8 @@ export default function Home() {
                 className={cn(
                   "w-full text-left px-6 py-3 text-xs font-bold nav-item uppercase tracking-[0.2em] transition-all duration-300 rounded-xl",
                   activeSection === section.label
-                    ? "text-[#87C9C1] bg-white/5 border border-[#87C9C1]/20 font-extrabold shadow-[0_0_15px_rgba(135,201,193,0.15)]"
-                    : "text-[#87C9C1]/30 hover:text-[#87C9C1]/60"
+                    ? "text-brand bg-white/5 border border-brand/20 font-extrabold shadow-[0_0_15px_rgb(var(--c-brand)/0.15)]"
+                    : "text-brand/30 hover:text-brand/60"
                 )}
               >
                 {section.label}
@@ -440,22 +440,22 @@ export default function Home() {
 
           <button
             onClick={() => setIsResumeOpen(true)}
-            className="w-full py-3 px-6 rounded-xl bg-[#87C9C1] text-[#0F0D0D] font-bold text-xs font-mono flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(135,201,193,0.3)] hover:scale-105 transition-all"
+            className="w-full py-3 px-6 rounded-xl bg-brand text-page font-bold text-xs font-mono flex items-center justify-center gap-2 shadow-[0_0_15px_rgb(var(--c-brand)/0.3)] hover:scale-105 transition-all"
           >
             <FileText className="w-4 h-4" /> View CV
           </button>
         </div>
 
         {/* Social Links */}
-        <div className="flex justify-center items-center gap-8 pb-4 border-t border-[#87C9C1]/10 pt-8 w-full max-w-xs">
+        <div className="flex justify-center items-center gap-8 pb-4 border-t border-brand/10 pt-8 w-full max-w-xs">
           <a href={`mailto:${contact.email}`} className="group" title="Email">
-            <Mail className="w-5 h-5 text-[#87C9C1]/40 group-hover:text-[#87C9C1] transition-all transform group-hover:-translate-y-1" />
+            <Mail className="w-5 h-5 text-brand/40 group-hover:text-brand transition-all transform group-hover:-translate-y-1" />
           </a>
           <a href={contact.linkedin.url} target="_blank" rel="noopener noreferrer" className="group" title="LinkedIn Profile">
-            <Linkedin className="w-5 h-5 text-[#87C9C1]/40 group-hover:text-[#87C9C1] transition-all transform group-hover:-translate-y-1" />
+            <Linkedin className="w-5 h-5 text-brand/40 group-hover:text-brand transition-all transform group-hover:-translate-y-1" />
           </a>
           <a href={contact.github.url} target="_blank" rel="noopener noreferrer" className="group" title="GitHub Profile">
-            <Github className="w-5 h-5 text-[#87C9C1]/40 group-hover:text-[#87C9C1] transition-all transform group-hover:-translate-y-1" />
+            <Github className="w-5 h-5 text-brand/40 group-hover:text-brand transition-all transform group-hover:-translate-y-1" />
           </a>
         </div>
       </aside>

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { themeColor } from '@/lib/theme';
 
 export default function CyberBackground() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -61,12 +62,20 @@ export default function CyberBackground() {
         window.addEventListener('mousemove', handleMouseMove);
         handleResize(); // Init size
 
+        const colors = {
+            page: themeColor("page"),
+            pageClear: themeColor("page", 0),
+            glow: themeColor("brand", 0.06),
+            stars: themeColor("brand", 0.4),
+            rain: themeColor("brand", 0.05),
+        };
+
         const render = () => {
             // Fade out previous frame for trail effect (optional, or just clear)
             // We want clear background for "Cyber" look, usually solid dark.
             // But user wants "glow following cursor".
             // Let's clear with the Theme Background Color.
-            ctx.fillStyle = "#0F0D0D";
+            ctx.fillStyle = colors.page;
             ctx.fillRect(0, 0, width, height);
 
             // --- 1. RADIAL GRADIENT (mouse-follow on desktop, static center on mobile) ---
@@ -74,13 +83,13 @@ export default function CyberBackground() {
             const glowY = isMobile ? height / 2 : mouse.y;
             const glowRadius = isMobile ? 300 : 400;
             const gradient = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, glowRadius);
-            gradient.addColorStop(0, "rgba(135, 201, 193, 0.06)"); // Center cyan, very low opacity
-            gradient.addColorStop(1, "rgba(15, 13, 13, 0)"); // Fade to transparent
+            gradient.addColorStop(0, colors.glow); // Center cyan, very low opacity
+            gradient.addColorStop(1, colors.pageClear); // Fade to transparent
             ctx.fillStyle = gradient;
             ctx.fillRect(0, 0, width, height);
 
             // --- 2. STARS (Subtle dust/particles) ---
-            ctx.fillStyle = "rgba(135, 201, 193, 0.4)"; // Dim cyan/white
+            ctx.fillStyle = colors.stars; // Dim cyan/white
             for (const star of stars) {
                 ctx.beginPath();
                 ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
@@ -92,7 +101,7 @@ export default function CyberBackground() {
             }
 
             // --- 3. CODE RAIN ---
-            ctx.fillStyle = "rgba(135, 201, 193, 0.05)"; // Very low opacity (5-10%)
+            ctx.fillStyle = colors.rain; // Very low opacity (5-10%)
             ctx.font = `${fontSize}px monospace`;
 
             for (let i = 0; i < drops.length; i++) {

@@ -26,35 +26,35 @@ export default function ContactForm() {
   };
 
   return (
-    <div id="contact" className="rounded-3xl border border-[#1C3342] bg-[#0F0D0D] p-6 md:p-10 space-y-8">
+    <div id="contact" className="rounded-3xl border border-panel bg-page p-6 md:p-10 space-y-8">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl md:text-4xl font-bold text-[#87C9C1]">Get In Touch</h2>
-          <p className="text-sm md:text-base text-[#87C9C1]/70 mt-1">
+          <h2 className="text-2xl md:text-4xl font-bold text-brand">Get In Touch</h2>
+          <p className="text-sm md:text-base text-brand/70 mt-1">
             Have a project in mind or interested in hiring? Send me a message below.
           </p>
         </div>
-        <div className="flex flex-wrap gap-4 text-xs font-mono text-[#87C9C1]/80">
+        <div className="flex flex-wrap gap-4 text-xs font-mono text-brand/80">
           <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
-            <Mail className="w-3.5 h-3.5 text-[#87C9C1]" /> {contact.email}
+            <Mail className="w-3.5 h-3.5 text-brand" /> {contact.email}
           </span>
           <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
-            <MapPin className="w-3.5 h-3.5 text-[#87C9C1]" /> {contact.location}
+            <MapPin className="w-3.5 h-3.5 text-brand" /> {contact.location}
           </span>
         </div>
       </div>
 
       {status === "success" ? (
-        <div className="p-8 rounded-2xl bg-[#87C9C1]/10 border border-[#87C9C1]/40 text-center space-y-3 animate-in fade-in">
-          <CheckCircle className="w-12 h-12 text-[#87C9C1] mx-auto animate-bounce" />
+        <div className="p-8 rounded-2xl bg-brand/10 border border-brand/40 text-center space-y-3 animate-in fade-in">
+          <CheckCircle className="w-12 h-12 text-brand mx-auto animate-bounce" />
           <h3 className="text-xl font-bold text-white">Opening your email app…</h3>
-          <p className="text-sm text-[#87C9C1]/80">
+          <p className="text-sm text-brand/80">
             Your message is pre-filled. Press send in your email app to deliver it. If nothing opened, email{" "}
             <a href={`mailto:${contact.email}`} className="underline text-white">{contact.email}</a> directly.
           </p>
           <button
             onClick={() => setStatus("idle")}
-            className="px-6 py-2.5 rounded-xl bg-[#87C9C1] text-[#0F0D0D] font-bold text-xs font-mono transition-all hover:scale-105"
+            className="px-6 py-2.5 rounded-xl bg-brand text-page font-bold text-xs font-mono transition-all hover:scale-105"
           >
             Back to Form
           </button>
@@ -63,7 +63,7 @@ export default function ContactForm() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-xs font-mono text-[#87C9C1]/80 flex items-center gap-1.5">
+              <label className="text-xs font-mono text-brand/80 flex items-center gap-1.5">
                 <User className="w-3.5 h-3.5" /> Your Name *
               </label>
               <input
@@ -72,11 +72,11 @@ export default function ContactForm() {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="John Doe"
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-[#87C9C1]/30 text-sm focus:outline-none focus:border-[#87C9C1] transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand/30 text-sm focus:outline-none focus:border-brand transition-all"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-mono text-[#87C9C1]/80 flex items-center gap-1.5">
+              <label className="text-xs font-mono text-brand/80 flex items-center gap-1.5">
                 <Mail className="w-3.5 h-3.5" /> Email Address *
               </label>
               <input
@@ -85,13 +85,13 @@ export default function ContactForm() {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="john@example.com"
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-[#87C9C1]/30 text-sm focus:outline-none focus:border-[#87C9C1] transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand/30 text-sm focus:outline-none focus:border-brand transition-all"
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-mono text-[#87C9C1]/80 flex items-center gap-1.5">
+            <label className="text-xs font-mono text-brand/80 flex items-center gap-1.5">
               <MessageSquare className="w-3.5 h-3.5" /> Subject / Inquiry
             </label>
             <input
@@ -99,12 +99,12 @@ export default function ContactForm() {
               value={formData.subject}
               onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
               placeholder="Backend Role / Project Collaboration"
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-[#87C9C1]/30 text-sm focus:outline-none focus:border-[#87C9C1] transition-all"
+              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand/30 text-sm focus:outline-none focus:border-brand transition-all"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-mono text-[#87C9C1]/80 flex items-center gap-1.5">
+            <label className="text-xs font-mono text-brand/80 flex items-center gap-1.5">
               <MessageSquare className="w-3.5 h-3.5" /> Message *
             </label>
             <textarea
@@ -113,14 +113,14 @@ export default function ContactForm() {
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               placeholder={`Hi ${profile.name.split(" ")[0]}, I'd like to discuss an opportunity...`}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-[#87C9C1]/30 text-sm focus:outline-none focus:border-[#87C9C1] transition-all resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-brand/30 text-sm focus:outline-none focus:border-brand transition-all resize-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="w-full sm:w-auto px-8 py-4 bg-[#87C9C1] text-[#0F0D0D] font-bold rounded-xl shadow-[0_0_20px_rgba(135,201,193,0.3)] hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 font-mono text-sm disabled:opacity-50"
+            className="w-full sm:w-auto px-8 py-4 bg-brand text-page font-bold rounded-xl shadow-[0_0_20px_rgb(var(--c-brand)/0.3)] hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 font-mono text-sm disabled:opacity-50"
           >
             {status === "submitting" ? (
               <span>Sending...</span>

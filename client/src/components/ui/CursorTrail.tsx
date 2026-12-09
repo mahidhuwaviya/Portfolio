@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react';
+import { themeColor } from '@/lib/theme';
 
 export default function CursorTrail() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const particleColor = "#87C9C1"; // Theme color
 
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas) return;
+        const particleColor = themeColor("brand");
 
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
