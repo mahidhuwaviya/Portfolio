@@ -5,15 +5,15 @@
   "shortTitle": "Full-Stack & Backend Dev",
   "availability": "Available for Full-Stack & Backend Roles",
   "focus": [
+    "features for live client platforms",
     "secure REST APIs with Spring Boot",
     "AI-powered apps with FastAPI",
-    "real-time chat with Socket.io",
     "web & mobile UIs with React"
   ],
   "about": {
     "hero": "Motivated BCA Graduate (CGPA: 8.40/10) with hands-on experience building web applications and cross-platform mobile solutions. Proficient in Java (Spring Boot), MERN Stack (Node.js/React), FastAPI, and RESTful API integrations.",
-    "objective": "Motivated BCA Graduate and Full-Stack Developer with hands-on experience delivering client-facing web applications and cross-platform mobile solutions. Proficient in MERN stack, Java (Spring Boot) and API integrations. Passionate about contributing to robust backend workflows, responsive UI/UX enhancements, and scalable system architecture in fast-paced engineering teams.",
-    "short": "BCA Graduate (8.40/10 CGPA) at Amity University Online. Experienced in Java (Spring Boot), REST APIs, MERN Stack (Node.js/React), and FastAPI.",
+    "objective": "Full-stack developer, currently interning at Viionn Labs, where I work on client projects: adding features the client asks for to a live consulting-prep platform, and fixing and releasing updates to another client's web app without losing any user data. I mostly work with React, Next.js, Node.js, FastAPI and Postgres, and I'm comfortable with Java and Spring Boot too.",
+    "short": "Full-stack developer interning at Viionn Labs. BCA graduate (8.40/10 CGPA), Amity University Online. React, Next.js, Node.js, FastAPI, Postgres, Java/Spring Boot.",
     "lookingFor": "Open for Full-Stack & Backend Engineering Roles."
   },
   "contact": {
@@ -39,27 +39,33 @@
   "skills": [
     { "name": "Java (Core/J2EE)", "category": "Languages", "usedIn": ["health-tracker"] },
     { "name": "JavaScript (ES6+)", "category": "Languages", "usedIn": ["realtime-chat"] },
-    { "name": "Python", "category": "Languages", "usedIn": ["visual-hunt"] },
+    { "name": "Python", "category": "Languages", "usedIn": ["visual-hunt", "pulse-finance"] },
+    { "name": "SQL", "category": "Languages", "usedIn": ["pulse-finance"] },
     { "name": "HTML5 / CSS3", "category": "Languages" },
-    { "name": "TypeScript", "category": "Languages", "usedIn": ["visual-hunt", "health-tracker", "vvdx"] },
+    { "name": "TypeScript", "category": "Languages", "usedIn": ["visual-hunt", "health-tracker", "vvdx", "pulse-finance"] },
     { "name": "Spring Boot", "category": "Backend", "usedIn": ["health-tracker"] },
     { "name": "Spring Security", "category": "Backend", "usedIn": ["health-tracker"] },
     { "name": "Node.js", "category": "Backend", "usedIn": ["realtime-chat"] },
     { "name": "Express.js", "category": "Backend", "usedIn": ["realtime-chat"] },
-    { "name": "RESTful APIs", "category": "Backend", "usedIn": ["health-tracker", "visual-hunt", "realtime-chat", "vvdx"] },
-    { "name": "FastAPI", "category": "Backend", "usedIn": ["visual-hunt"] },
-    { "name": "React.js", "category": "Frontend", "usedIn": ["visual-hunt", "health-tracker", "realtime-chat"] },
+    { "name": "RESTful APIs", "category": "Backend", "usedIn": ["health-tracker", "visual-hunt", "realtime-chat", "vvdx", "pulse-finance"] },
+    { "name": "FastAPI", "category": "Backend", "usedIn": ["visual-hunt", "pulse-finance"] },
+    { "name": "Payload CMS", "category": "Backend" },
+    { "name": "React.js", "category": "Frontend", "usedIn": ["visual-hunt", "health-tracker", "realtime-chat", "pulse-finance"] },
     { "name": "Next.js", "category": "Frontend", "usedIn": ["vvdx"] },
+    { "name": "Tailwind CSS", "category": "Frontend", "usedIn": ["visual-hunt"] },
     { "name": "React Native", "category": "Frontend", "usedIn": ["vvdx"] },
     { "name": "Expo Framework", "category": "Frontend", "usedIn": ["vvdx"] },
-    { "name": "PostgreSQL", "category": "Databases", "usedIn": ["health-tracker"] },
+    { "name": "PostgreSQL", "category": "Databases", "usedIn": ["health-tracker", "pulse-finance"] },
     { "name": "MySQL", "category": "Databases", "usedIn": ["health-tracker"] },
     { "name": "MongoDB", "category": "Databases", "usedIn": ["realtime-chat"] },
-    { "name": "Supabase", "category": "Databases", "usedIn": ["health-tracker"] },
+    { "name": "Supabase", "category": "Databases", "usedIn": ["health-tracker", "pulse-finance"] },
     { "name": "Git & GitHub", "category": "Tools" },
+    { "name": "GitHub Actions", "category": "Tools", "usedIn": ["pulse-finance"] },
     { "name": "Postman", "category": "Tools" },
+    { "name": "Playwright", "category": "Tools" },
+    { "name": "Stripe", "category": "Tools" },
     { "name": "Eclipse / VS Code", "category": "Tools" },
-    { "name": "Docker", "category": "Tools", "usedIn": ["health-tracker"] },
+    { "name": "Docker", "category": "Tools", "usedIn": ["health-tracker", "pulse-finance"] },
     { "name": "Vercel / Render", "category": "Tools", "usedIn": ["health-tracker"] }
   ],
   "experience": [
@@ -70,32 +76,39 @@
       "period": "Sep 2026 – Present",
       "location": "Indore, India",
       "bullets": [
-        "Engineered frontend UI enhancements and added key interactive features for client web platforms, including CaseBasix.",
-        "Diagnosed, debugged, and refactored client codebase issues to improve overall platform stability and usability.",
-        "Collaborated directly on client projects to deliver tailored full-stack solutions and optimize application workflows."
+        "CaseBasix (consulting-interview prep platform; Next.js, Payload CMS, Stripe): implemented client-requested features on the live site, including detection of shared or misused accounts with an admin review screen and suspension emails, tested end to end with Playwright.",
+        "CaseBasix: added a readiness quiz with a results dashboard and a downloadable PDF report; finishing it creates a free account automatically.",
+        "CaseBasix: delivered coaching-booking features (attendance tracking, reschedule requests by email, coach discount codes) and updated the site's marketing popups and coupon checkout to the client's requirements.",
+        "CaseBasix: extended the existing case-interview chatbot with personalised next steps based on each candidate's weak areas, a PDF export that works on phones, and separately branded versions for three regions.",
+        "True North (life-planning web app; React, Supabase): audited the client's live app and fixed its most serious bugs, including one that could wipe a user's entire 5-year plan. The client called the audit \"thorough, clear and exactly what I needed\".",
+        "True North: added multi-year support to the existing app with new, secured database tables, testing every migration by rolling it back and forward before release.",
+        "True North: helped release a large new planning module to the live app with no data lost."
       ],
-      "summary": "Engineered frontend UI enhancements for client web platforms including CaseBasix; refactored core client codebases."
+      "summary": "Client work: features for the live CaseBasix platform, and bug fixes, multi-year support and a safe release for the True North app."
     },
     {
       "role": "Web Developer Intern",
-      "company": "VVD Vidyavardhani Private Limited (VVDx)",
+      "company": "VVD VidyaVardhani Private Limited (VVDx)",
       "companyShort": "VVDx",
       "period": "Jun 2026 – Aug 2026",
       "location": "Indore, India",
       "bullets": [
-        "Contributed to web and mobile application initiatives, including VVDx Live and VVDx Kudos platforms.",
-        "Developed responsive user interfaces, integrated frontend components with REST APIs, and improved backend data handling.",
-        "Gained hands-on cross-platform mobile development exposure and resolved technical bugs across live systems."
+        "Worked on VVDx Live, VVDx Kudos and other internal web and mobile platforms.",
+        "Helped develop and improve VVDx's web applications: built responsive interfaces and frontend components, and connected them to the backend through APIs.",
+        "Worked on the mobile apps with React Native and Expo, getting hands-on experience in cross-platform mobile development.",
+        "Picked up basic backend work along the way: API integration, handling application data and supporting backend workflows.",
+        "Debugged technical issues and made fixes and improvements across the live platforms."
       ],
       "summary": "Developed web & mobile platforms (VVDx Live, VVDx Kudos) and REST API backend integrations."
     },
     {
-      "role": "Java Intern",
+      "role": "Java Intern (Industrial Training)",
       "company": "Ypsilon IT Solutions Pvt. Ltd.",
       "companyShort": "Ypsilon IT Solutions",
       "period": "Oct 2025 – Nov 2025",
       "location": "Indore, India",
       "bullets": [
+        "Worked on the Health Tracker application project using Java (J2EE) and Spring Boot.",
         "Built the Health Tracker backend with Spring Boot, Spring Security (JWT cookie auth + Google OAuth2) and JPA.",
         "Designed the relational data model for meal, water, workout and walking logs (MySQL, later migrated to PostgreSQL)."
       ],
@@ -103,6 +116,27 @@
     }
   ],
   "projects": [
+    {
+      "id": "pulse-finance",
+      "order": 0,
+      "title": "Pulse: AI Finance Assistant",
+      "subtitle": "An assistant for finance teams that answers questions from the company's own books",
+      "period": "Oct 2026 – Dec 2026",
+      "tags": ["Python", "FastAPI", "React", "TypeScript", "Supabase", "Docker"],
+      "description": "An assistant for finance teams that answers plain-English questions from the company's own books, with sources, and covers the ledger, bank reconciliation and month-end close. AI agents can only suggest actions; a person approves each one before the code applies it, and every step is logged. I planned it, built it with an AI coding assistant, tested it by hand and set up automatic deployment to a server.",
+      "summary": "Finance assistant that answers questions from the company's own books; AI only suggests, a person approves.",
+      "highlights": [
+        "Answers plain-English questions from the company's own books, with sources, and covers the ledger, bank reconciliation and month-end close.",
+        "AI agents can only suggest actions; a person approves each one before the code applies it, and every step is logged.",
+        "Planned it, built it with an AI coding assistant, tested it by hand (about 45 bugs found and fixed) and set up automatic deployment to a server."
+      ],
+      "architecture": {
+        "backend": "FastAPI (Python)",
+        "frontend": "React, TypeScript",
+        "database": "PostgreSQL (Supabase)"
+      },
+      "liveUrl": "https://pulsefinance.duckdns.org"
+    },
     {
       "id": "vvdx",
       "order": 1,
